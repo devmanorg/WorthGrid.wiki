@@ -2,7 +2,7 @@
 
 Вид интерфейса: командная строка.
 
-<!-- → 
+<!--
 <select>
   <option> - Не понадобится</option>
   <option> + Актуально сейчас</option>
@@ -10,9 +10,11 @@
 </select>
 -->
 
+<!--
 <style>
   .obsidian-only { display: block; }
 </style>
+-->
 
 <div class="obsidian-only">
   <select>

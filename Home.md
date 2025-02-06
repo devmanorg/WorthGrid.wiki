@@ -24,6 +24,6 @@
 - **Боковая панель** справа - это быстрая навигация по ключевым разделам
 - Раздел **Pages** над боковой панелью - это автоматическое Wiki-оглавление по всем страницам и заголовкам
 
-<img width="1280" alt="HOME" src="https://github.com/user-attachments/assets/47c35dcc-ce55-4a99-b16b-7132815c6ee8" />
+<img width="1280" alt="HOME" src="https://github.com/user-attachments/assets/d49a0f7b-c73a-4528-b53f-0045db4eabaa" />
 
 ***

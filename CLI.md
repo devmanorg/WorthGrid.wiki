@@ -3,14 +3,6 @@
 Вид интерфейса: командная строка.
 
 <!--
-<select>
-  <option> - Не понадобится</option>
-  <option> + Актуально сейчас</option>
-  <option> + Понадобится потом</option>
-</select>
--->
-
-<!--
 <style>
   .obsidian-only { display: block; }
 </style>

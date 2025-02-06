@@ -9,7 +9,6 @@
 git clone https://github.com/jmuriki/WorthGrid.wiki.git
 ```
 
-Добавь репозиторий в качестве хранилища в Obsidian. После добавления, в директории ЦЕННОСТНАЯ СЕТКА / КАТАЛОГ ты найдёшь дополнительную инструкцию.
+Добавь репозиторий в качестве хранилища в Obsidian. После добавления, переходи в директорию ЦЕННОСТНАЯ СЕТКА / ИНСТРУКЦИИ.
 
-<img width="1920" alt="OBSIDIAN" src="https://github.com/user-attachments/assets/ea634207-9bbd-4495-ae89-feb89e86523f" />
-
+***

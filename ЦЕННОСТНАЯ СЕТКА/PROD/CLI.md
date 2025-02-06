@@ -2,11 +2,9 @@
 
 Вид интерфейса: командная строка.
 
-<!--
 <style>
   .obsidian-only { display: block; }
 </style>
--->
 
 <div class="obsidian-only">
   <select>

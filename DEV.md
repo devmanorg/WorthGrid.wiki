@@ -10,6 +10,6 @@
 
 ***
 
-### [Каков алгоритм действий?](https://github.com/jmuriki/WorthGrid/wiki/Алгоритм)
+### [Как применить ЦС?](https://github.com/jmuriki/WorthGrid/wiki/Алгоритм-применения-ЦС)
 
 ***

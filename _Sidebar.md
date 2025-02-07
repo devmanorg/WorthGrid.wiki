@@ -5,5 +5,5 @@
 ## [Интерфейсы DEV](https://github.com/jmuriki/WorthGrid/wiki/DEV)
 ## [Интерфейсы DOC](https://github.com/jmuriki/WorthGrid/wiki/DOC)
 ## [Интерфейсы PROD](https://github.com/jmuriki/WorthGrid/wiki/PROD)
-## [Запустить ЦС локально](https://github.com/jmuriki/WorthGrid/wiki/ЦС-локально-в-Obsidian)
+## [ЦС offline](https://github.com/jmuriki/WorthGrid/wiki/ЦС-локально-в-Obsidian)
 ## [Контакты](https://github.com/jmuriki/WorthGrid/wiki/Контакты)

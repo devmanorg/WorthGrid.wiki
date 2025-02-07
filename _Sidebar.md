@@ -1,6 +1,6 @@
 ## [Ст&#x2302;ртовая](https://github.com/jmuriki/WorthGrid/wiki)
 ## [Введение](https://github.com/jmuriki/WorthGrid/wiki/Введение)
-## [Начать пользоваться ЦС](https://github.com/jmuriki/WorthGrid/wiki/Каталог-Интерфейсов#каков-алгоритм-действий)
+## [Начать пользоваться ЦС](https://github.com/jmuriki/WorthGrid/wiki/Алгоритм)
 ## [Каталог Интерфейсов](https://github.com/jmuriki/WorthGrid/wiki/Каталог-Интерфейсов)
 ## [Интерфейсы DEV](https://github.com/jmuriki/WorthGrid/wiki/DEV)
 ## [Интерфейсы DOC](https://github.com/jmuriki/WorthGrid/wiki/DOC)

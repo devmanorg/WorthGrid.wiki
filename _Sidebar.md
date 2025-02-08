@@ -6,4 +6,5 @@
 ## [Интерфейсы DEV](https://github.com/jmuriki/WorthGrid/wiki/DEV)
 ## [Интерфейсы DOC](https://github.com/jmuriki/WorthGrid/wiki/DOC)
 ## [Интерфейсы PROD](https://github.com/jmuriki/WorthGrid/wiki/PROD)
+## [Интерфейсы INFRA](https://github.com/jmuriki/WorthGrid/wiki/INFRA)
 ## [Контакты](https://github.com/jmuriki/WorthGrid/wiki/Контакты)

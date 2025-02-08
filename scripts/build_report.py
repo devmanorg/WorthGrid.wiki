@@ -2,11 +2,21 @@
 
 import os
 import re
+import sys
+
 from datetime import datetime
 
 
-BASE_DIR = os.path.abspath(os.path.dirname(__file__))
-ELEMENTS = ["Вид интерфейса", "Тип пользователя", "Ключевая функция", "Типичная история"]
+if getattr(sys, 'frozen', False):
+    BASE_DIR = os.path.dirname(sys.executable)
+else:
+    BASE_DIR = os.path.abspath(os.path.dirname(__file__))
+
+INTERFACE = "Вид интерфейса"
+USER = "Тип пользователя"
+FUNCTION = "Ключевая функция"
+CASE = "Типичная история"
+ELEMENTS = [INTERFACE, USER, FUNCTION, CASE]
 
 
 def find_md_files():

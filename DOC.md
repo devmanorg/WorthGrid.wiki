@@ -8,6 +8,6 @@
 
 ***
 
-### [Как применить ЦС?](https://github.com/jmuriki/WorthGrid/wiki/Алгоритм-применения-ЦС)
+### [Алгоритм применения ЦС](https://github.com/jmuriki/WorthGrid/wiki/Алгоритм-применения-ЦС)
 
 ***

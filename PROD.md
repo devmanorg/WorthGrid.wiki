@@ -1,8 +1,8 @@
 # Интерфейсы Программных Продуктов
 
 - **CHAT-BOT** - Чат-бот
-    - **CHAT-BOT VK**
     - **CHAT-BOT Telegram**
+    - **CHAT-BOT VK**
 - **MOBILE** - Мобильное приложение
 - **WEB** - Веб-интерфейс
     - **Django Admin** - Административная панель Django

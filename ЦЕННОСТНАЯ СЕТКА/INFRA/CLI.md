@@ -1,7 +1,5 @@
 #CLI
 
-## <a id="anchortext" />Header text
-
 ```url
 github.com/jmuriki/WorthGrid/wiki/CLI#интерфейс-командной-строки
 ```

@@ -1,9 +1,6 @@
 #CLI
 
-# [Heading Link](#section-i-want)
-
-## [Section I Want] 
-
+## <a id="anchortext" />Header text
 
 ```url
 github.com/jmuriki/WorthGrid/wiki/CLI#интерфейс-командной-строки

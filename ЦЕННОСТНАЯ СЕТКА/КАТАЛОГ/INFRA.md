@@ -1,9 +1,9 @@
 #INFRA
 
-# Интерфейсы IT Инфраструктуры
 ```url
 github.com/jmuriki/WorthGrid/wiki/INFRA#интерфейсы-it-инфраструктуры
 ```
+# Интерфейсы IT Инфраструктуры
 
 - **[[CLI]]** - Командная строка
 - **[[DB]]** - База данных
@@ -17,8 +17,8 @@ github.com/jmuriki/WorthGrid/wiki/INFRA#интерфейсы-it-инфрастр
 
 ***
 
-# Обратная связь
 ```url
 github.com/jmuriki/WorthGrid/wiki/INFRA#обратная-связь
 ```
+# Обратная связь
 Если не удалось найти ничего подходящего или есть идея по улучшению, [пиши сюда](https://github.com/jmuriki/WorthGrid/wiki/Контакты).

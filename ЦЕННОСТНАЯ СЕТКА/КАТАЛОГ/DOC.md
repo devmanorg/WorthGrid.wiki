@@ -1,9 +1,9 @@
 #DOC
 
-# Интерфейсы Документации
 ```url
 github.com/jmuriki/WorthGrid/wiki/DOC#интерфейсы-документации
 ```
+# Интерфейсы Документации
 
 - **[[MARKDOWN DOC]]** - Markdown документация
 - **[[PRODUCT FLOW]]** - Универсальный язык описания требований к продукту
@@ -15,8 +15,8 @@ github.com/jmuriki/WorthGrid/wiki/DOC#интерфейсы-документац�
 
 ***
 
-# Обратная связь
 ```url
 github.com/jmuriki/WorthGrid/wiki/DOC#обратная-связь
 ```
+# Обратная связь
 Если не удалось найти ничего подходящего или есть идея по улучшению, [пиши сюда](https://github.com/jmuriki/WorthGrid/wiki/Контакты).

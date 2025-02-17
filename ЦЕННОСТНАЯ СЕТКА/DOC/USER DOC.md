@@ -3,16 +3,10 @@
 ```url
 github.com/jmuriki/WorthGrid/wiki/USER-DOC#**coming-soon**
 ```
-```url
-github.com/jmuriki/WorthGrid/wiki/USER-DOC#**coming-soon**
-```
 # **Coming soon...**
 
 ***
 
-```url
-github.com/jmuriki/WorthGrid/wiki/USER-DOC#обратная-связь
-```
 ```url
 github.com/jmuriki/WorthGrid/wiki/USER-DOC#обратная-связь
 ```

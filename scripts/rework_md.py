@@ -10,21 +10,11 @@ INTERFACES_PATHS = ('DEV', 'DOC', 'INFRA', 'PROD')
 
 
 def create_parser():
-    parser = argparse.ArgumentParser(description='Скрипт для шаблонной правки файлы Ценностной Сетки.')
+    parser = argparse.ArgumentParser(description='Скрипт для шаблонной правки файлов Ценностной Сетки.')
+    parser.add_argument('-i', '--interfaces', action='store_true', help='Только Интерфейсы.')
     parser.add_argument('-p', '--path', type=str, default=WORTH_GRID_PATH, help='Путь к директории с .md файлами.')
     return parser
 
-
-# def get_md_paths(directory, limits=None):
-#     md_paths = []
-#     if limits == 'interfaces_paths':
-#         interfaces_paths = ['DEV', 'DOC', 'INFRA', 'PROD']
-#     for root, _, files in os.walk(directory):
-#         for file in files:
-#             if file.endswith('.md'):
-#                 md_path = os.path.join(root, file)
-#                 md_paths.append(md_path)
-#     return md_paths
 
 def get_md_paths(directory, limits=None):
     md_paths = []
@@ -49,14 +39,14 @@ def delete_patterns(md_path):
 
     new_content = content
 
-    # Удаление Coming soon
+    # Удаление всего до Coming soon... включительно
     pattern = re.compile(r'# \*\*Coming soon\.\.\.\*\*', re.IGNORECASE)
     match = pattern.search(content)
     if match:
         new_content = content[match.end():].lstrip()
         content = new_content
 
-    # Удаление пустой строки
+    # Удаление пустой строки между *** и ```
     pattern = re.compile(r'(?<=^\*{3}\n)[ \t]*\n(?=^```)', re.MULTILINE)
     match = pattern.search(content)
     if match:
@@ -158,9 +148,11 @@ def main():
     parser = create_parser()
     args = parser.parse_args()
 
-    interfaces_paths = get_md_paths(args.path, 'INTERFACES_PATHS')
-    for path in interfaces_paths:
-        add_interfaces_templates(path)
+    only_interfaces = args.interfaces
+    if only_interfaces:
+        interfaces_paths = get_md_paths(args.path, 'INTERFACES_PATHS')
+        for path in interfaces_paths:
+            add_interfaces_templates(path)
 
     md_paths = get_md_paths(args.path)
     for md_path in md_paths:

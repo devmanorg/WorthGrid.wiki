@@ -8,7 +8,7 @@ github.com/jmuriki/WorthGrid/wiki/CLI#интерфейс-командной-ст
 
 ***
 ```url
-github.com/jmuriki/WorthGrid/wiki/CLI#пользователь-интерфейса-хочет
+github.com/jmuriki/WorthGrid/wiki/CLI#чего-хочет-пользователь
 ```
 # Чего хочет Пользователь?
 - [ ] Тип пользователя: конечный пользователь программного продукта.

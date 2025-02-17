@@ -122,7 +122,7 @@ def process_md(lines, md_path, page_name):
             new_lines.append(line)
             header_match = header_pattern.match(line)
             if header_match:
-                header_text = header_match.group(2).lower().replace('.', '').replace(',', '').replace(':', '').replace(' ', '-')
+                header_text = header_match.group(2).lower().replace('.', '').replace(',', '').replace(':', '').replace('!', '').replace('?', '').replace(' ', '-')
                 header_url = f'```url\n{page_url}#{header_text}\n```\n'
                 last_index = len(new_lines) - 1
                 new_lines.insert(last_index, header_url)

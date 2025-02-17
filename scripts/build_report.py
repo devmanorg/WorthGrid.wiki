@@ -21,9 +21,9 @@ ELEMENTS = [INTERFACE, USER, FUNCTION, CASE, ANTI_PATTERN]
 
 def create_parser():
     parser = argparse.ArgumentParser(description="Добавление блоков для удобного копирования ссылок на заголовки.")
-    parser.add_argument('-c', '--clear', action='store_true', help='Обнуление чек-боксов.')
+    parser.add_argument('-c', '--clear', action='store_true', help='Обнуление чек-боксов и создание файла отчёта.')
     parser.add_argument('-d', '--detailed', action='store_true', help='Детальный отчёт.')
-    parser.add_argument('-n', '--name', type=str, default='report', help='Название отчёта.')
+    parser.add_argument('-n', '--name', type=str, default='ЦС_отчёт', help='Задать название отчёта.')
     parser.add_argument('-p', '--preview', action='store_true', help='Только превью.')
     return parser
 
@@ -33,9 +33,15 @@ def find_md_files():
     worth_grid_path = os.path.join(BASE_DIR, '..', 'ЦЕННОСТНАЯ СЕТКА')
     for dirpath, _, filenames in os.walk(worth_grid_path):
         for filename in filenames:
-            if filename.endswith('.md') and 'CLI' in filename:
+            if filename.endswith('.md'):
                 md_filepaths.append(os.path.join(dirpath, filename))
     return md_filepaths
+
+
+def get_interface_name(md_path):
+    basename = os.path.basename(md_path)
+    name, _ = os.path.splitext(basename)
+    return name
 
 
 def get_report_lines(md_filepaths):
@@ -114,7 +120,9 @@ def get_report_lines(md_filepaths):
             file.writelines(new_lines)
 
         if marked_lines:
-            marked_lines.insert(0, f'# {os.path.basename(md_path)}\n')
+            marked_lines.insert(0, f'# {get_interface_name(md_path)}')
+            if report_lines:
+                report_lines.extend('\n')
             report_lines.extend(marked_lines)
 
     return report_lines
@@ -142,6 +150,7 @@ def clear_check_boxes(md_filepaths):
 def main():
     parser = create_parser()
     args = parser.parse_args()
+
     needs_to_clear = args.clear
     is_detailed = args.detailed
     report_name = args.name

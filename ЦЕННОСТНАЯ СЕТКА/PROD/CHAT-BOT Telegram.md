@@ -1,4 +1,17 @@
 #CHAT-BOT-Telegram
+***
+```url
+github.com/jmuriki/WorthGrid/wiki/CHAT-BOT-Telegram#интерфейс-
+```
+# Интерфейс :
+- [ ] Вид интерфейса:...
+
+***
+```url
+github.com/jmuriki/WorthGrid/wiki/CHAT-BOT-Telegram#пользователь-интерфейса-хочет
+```
+# Пользователь Интерфейса хочет...
+- [ ] Тип пользователя:...
 
 ***
 ```url

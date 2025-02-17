@@ -1,4 +1,17 @@
 #ENV-CONF
+***
+```url
+github.com/jmuriki/WorthGrid/wiki/ENV-CONF#интерфейс-
+```
+# Интерфейс :
+- [ ] Вид интерфейса:...
+
+***
+```url
+github.com/jmuriki/WorthGrid/wiki/ENV-CONF#пользователь-интерфейса-хочет
+```
+# Пользователь Интерфейса хочет...
+- [ ] Тип пользователя:...
 
 ***
 ```url

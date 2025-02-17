@@ -1,4 +1,17 @@
 #CODEBASE-JS
+***
+```url
+github.com/jmuriki/WorthGrid/wiki/CODEBASE-JS#интерфейс-
+```
+# Интерфейс :
+- [ ] Вид интерфейса:...
+
+***
+```url
+github.com/jmuriki/WorthGrid/wiki/CODEBASE-JS#пользователь-интерфейса-хочет
+```
+# Пользователь Интерфейса хочет...
+- [ ] Тип пользователя:...
 
 ***
 ```url

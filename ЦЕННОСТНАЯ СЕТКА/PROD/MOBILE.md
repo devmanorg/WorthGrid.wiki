@@ -1,4 +1,17 @@
 #MOBILE
+***
+```url
+github.com/jmuriki/WorthGrid/wiki/MOBILE#интерфейс-
+```
+# Интерфейс :
+- [ ] Вид интерфейса:...
+
+***
+```url
+github.com/jmuriki/WorthGrid/wiki/MOBILE#пользователь-интерфейса-хочет
+```
+# Пользователь Интерфейса хочет...
+- [ ] Тип пользователя:...
 
 ***
 ```url

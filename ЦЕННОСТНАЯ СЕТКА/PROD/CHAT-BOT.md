@@ -1,4 +1,17 @@
 #CHAT-BOT
+***
+```url
+github.com/jmuriki/WorthGrid/wiki/CHAT-BOT#интерфейс-
+```
+# Интерфейс :
+- [ ] Вид интерфейса:...
+
+***
+```url
+github.com/jmuriki/WorthGrid/wiki/CHAT-BOT#пользователь-интерфейса-хочет
+```
+# Пользователь Интерфейса хочет...
+- [ ] Тип пользователя:...
 
 ***
 ```url

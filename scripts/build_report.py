@@ -3,76 +3,165 @@
 import os
 import re
 import sys
+import time
+import argparse
 
+from pprint import pprint
 from datetime import datetime
 
 
-if getattr(sys, 'frozen', False):
-    BASE_DIR = os.path.dirname(sys.executable)
-else:
-    BASE_DIR = os.path.abspath(os.path.dirname(__file__))
+BASE_DIR = os.path.abspath(os.path.dirname(__file__))
+INTERFACE = 'Вид интерфейса'
+USER = 'Тип пользователя'
+FUNCTION = 'Ключевая функция'
+CASE = 'Типичная история'
+ANTI_PATTERN = 'Анти-паттерн'
+ELEMENTS = [INTERFACE, USER, FUNCTION, CASE, ANTI_PATTERN]
 
-INTERFACE = "Вид интерфейса"
-USER = "Тип пользователя"
-FUNCTION = "Ключевая функция"
-CASE = "Типичная история"
-ELEMENTS = [INTERFACE, USER, FUNCTION, CASE]
+
+def create_parser():
+    parser = argparse.ArgumentParser(description="Добавление блоков для удобного копирования ссылок на заголовки.")
+    parser.add_argument('-c', '--clear', action='store_true', help='Обнуление чек-боксов.')
+    parser.add_argument('-d', '--detailed', action='store_true', help='Детальный отчёт.')
+    parser.add_argument('-n', '--name', type=str, default='report', help='Название отчёта.')
+    parser.add_argument('-p', '--preview', action='store_true', help='Только превью.')
+    return parser
 
 
 def find_md_files():
     md_filepaths = []
-    for dirpath, _, filenames in os.walk(BASE_DIR):
+    worth_grid_path = os.path.join(BASE_DIR, '..', 'ЦЕННОСТНАЯ СЕТКА')
+    for dirpath, _, filenames in os.walk(worth_grid_path):
         for filename in filenames:
-            if filename.endswith(".md"):
+            if filename.endswith('.md') and 'CLI' in filename:
                 md_filepaths.append(os.path.join(dirpath, filename))
     return md_filepaths
 
 
-def find_marked_lines(md_filepaths):
-    summary = []
+def get_report_lines(md_filepaths):
+    report_lines = []
 
     for md_path in md_filepaths:
-        with open(md_path, "r", encoding="utf-8") as file:
+        with open(md_path, 'r', encoding='utf-8') as file:
             lines = file.readlines()
 
         new_lines = []
         marked_lines = []
-        for i, line in enumerate(lines):
-            if line.startswith("- [x]".strip()) and any(keyword in line for keyword in ELEMENTS):
-                marked_lines.append(f"\n{line.strip()}")
-                new_lines.append(re.sub(r"- \[x\]", "- [ ]", line))
-            else:
-                new_lines.append(line)
 
-        with open(md_path, "w", encoding="utf-8") as file:
+        for index, line in enumerate(lines):
+
+            if 'Типичная история' in line:
+                case_line = line
+                case_line_index = index
+            elif 'Ключевая функция' in line:
+                case_line = ''
+                case_line_index = None
+                function_line = line
+                function_line_index = index
+            elif 'Тип пользователя' in line:
+                case_line = ''
+                case_line_index = None
+                function_line = ''
+                function_line_index = None
+                user_line = line
+                user_line_index = index
+            elif 'Вид интерфейса' in line:
+                case_line = ''
+                case_line_index = None
+                function_line = ''
+                function_line_index = None
+                user_line = ''
+                user_line_index = None
+                interface_line = line
+                interface_line_index = index
+
+            if line.startswith('- [x]'.strip()):
+
+                if interface_line and '- [x]' not in interface_line:
+                    checked_interface_line = interface_line.replace('- [ ]', '- [x]')
+                    marked_lines.append(f'\n{checked_interface_line.strip()}')
+                    new_lines[interface_line_index] = checked_interface_line
+                    interface_line = None
+                    interface_line_index = None
+
+                if user_line and '- [x]' not in user_line:
+                    checked_user_line = user_line.replace('- [ ]', '- [x]')
+                    marked_lines.append(f'\n{checked_user_line.strip()}')
+                    new_lines[user_line_index] = checked_user_line
+                    user_line = ''
+                    user_line_index = None
+
+                if function_line and '- [x]' not in function_line:
+                    checked_function_line = function_line.replace('- [ ]', '- [x]')
+                    marked_lines.append(f'\n{checked_function_line.strip()}')
+                    new_lines[function_line_index] = checked_function_line
+                    function_line = ''
+                    function_line_index = None
+
+                if case_line and '- [x]' not in case_line:
+                    checked_case_line = case_line.replace('- [ ]', '- [x]')
+                    marked_lines.append(f'\n{checked_case_line.strip()}')
+                    new_lines[case_line_index] = checked_case_line
+                    case_line = ''
+                    case_line_index = None
+
+                if any(keyword in line for keyword in ELEMENTS):
+                    marked_lines.append(f'{line.strip()}')
+
+            new_lines.append(line)
+
+        with open(md_path, 'w', encoding='utf-8') as file:
             file.writelines(new_lines)
 
         if marked_lines:
-            summary.append(f"# {os.path.basename(md_path)}\n")
-            summary.extend(marked_lines)
+            marked_lines.insert(0, f'# {os.path.basename(md_path)}\n')
+            report_lines.extend(marked_lines)
 
-    return summary
+    return report_lines
 
 
-def create_report(summary):
-    timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
-    report_file_path = os.path.join(BASE_DIR, f"report_{timestamp}.md")
+def create_report(marked_lines, name):
+    timestamp = datetime.now().strftime('%Y-%m-%d_%H-%M-%S')
+    report_file_path = os.path.join(BASE_DIR, f'{timestamp}_{name}.md')
 
-    with open(report_file_path, "w", encoding="utf-8") as file:
-        file.write("# Отмеченные элементы\n\n")
-        if summary:
-            file.writelines(line + "\n" for line in summary)
-        else:
-            file.write("Ценностная сетка была просмотрена полностью.\n")
+    with open(report_file_path, 'w', encoding='utf-8') as file:
+        file.writelines(line + '\n' for line in marked_lines)
 
-    print(f"Обнаружено {len(summary)} отмеченных элементов ЦС. Итог сохранён в {report_file_path}")
+    return f'Обнаружено {len(marked_lines)} отмеченных элементов ЦС. Итог сохранён в {report_file_path}'
+
+
+def clear_check_boxes(md_filepaths):
+    for md_path in md_filepaths:
+        with open(md_path, 'r+', encoding='utf-8') as file:
+            content = file.read().replace('- [x]', '- [ ]')
+            file.seek(0)
+            file.write(content)
+            file.truncate()
 
 
 def main():
+    parser = create_parser()
+    args = parser.parse_args()
+    needs_to_clear = args.clear
+    is_detailed = args.detailed
+    report_name = args.name
+    only_preview = args.preview
+
     md_filepaths = find_md_files()
-    summary = find_marked_lines(md_filepaths)
-    create_report(summary)
+    report_lines = get_report_lines(md_filepaths)
 
+    if report_lines and only_preview:
+        print('\n'.join(report_lines))
+    elif report_lines:
+        success_msg = create_report(report_lines, report_name)
+        print('Отчёт успешно сформирован.')
+        print(success_msg)
+    else:
+        print('Все чек-боксы пусты. Формирование отчёта приостановлено.')
 
-if __name__ == "__main__":
+    if needs_to_clear:
+        clear_check_boxes(md_filepaths)
+        print('Чек-боксы успешно сброшены.')
+
+if __name__ == '__main__':
     main()

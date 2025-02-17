@@ -1,4 +1,17 @@
 #CODEBASE-PY
+***
+```url
+github.com/jmuriki/WorthGrid/wiki/CODEBASE-PY#интерфейс-
+```
+# Интерфейс :
+- [ ] Вид интерфейса:...
+
+***
+```url
+github.com/jmuriki/WorthGrid/wiki/CODEBASE-PY#пользователь-интерфейса-хочет
+```
+# Пользователь Интерфейса хочет...
+- [ ] Тип пользователя:...
 
 ***
 ```url

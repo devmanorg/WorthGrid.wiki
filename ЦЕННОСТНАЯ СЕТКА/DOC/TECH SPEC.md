@@ -1,4 +1,17 @@
 #TECH-SPEC
+***
+```url
+github.com/jmuriki/WorthGrid/wiki/TECH-SPEC#интерфейс-
+```
+# Интерфейс :
+- [ ] Вид интерфейса:...
+
+***
+```url
+github.com/jmuriki/WorthGrid/wiki/TECH-SPEC#пользователь-интерфейса-хочет
+```
+# Пользователь Интерфейса хочет...
+- [ ] Тип пользователя:...
 
 ***
 ```url

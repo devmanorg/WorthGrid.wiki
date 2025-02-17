@@ -1,4 +1,17 @@
 #FILE-CONF
+***
+```url
+github.com/jmuriki/WorthGrid/wiki/FILE-CONF#интерфейс-
+```
+# Интерфейс :
+- [ ] Вид интерфейса:...
+
+***
+```url
+github.com/jmuriki/WorthGrid/wiki/FILE-CONF#пользователь-интерфейса-хочет
+```
+# Пользователь Интерфейса хочет...
+- [ ] Тип пользователя:...
 
 ***
 ```url

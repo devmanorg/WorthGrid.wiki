@@ -3,9 +3,10 @@ import re
 import argparse
 
 
-BASE_WIKI_URL = f'github.com/jmuriki/WorthGrid/wiki/'
+BASE_WIKI_URL = 'github.com/jmuriki/WorthGrid/wiki/'
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 WORTH_GRID_PATH = os.path.join(BASE_DIR, '..', 'ЦЕННОСТНАЯ СЕТКА')
+INTERFACES_PATHS = ('DEV', 'DOC', 'INFRA', 'PROD')
 
 
 def create_parser():
@@ -14,17 +15,35 @@ def create_parser():
     return parser
 
 
-def get_md_paths(directory):
+# def get_md_paths(directory, limits=None):
+#     md_paths = []
+#     if limits == 'interfaces_paths':
+#         interfaces_paths = ['DEV', 'DOC', 'INFRA', 'PROD']
+#     for root, _, files in os.walk(directory):
+#         for file in files:
+#             if file.endswith('.md'):
+#                 md_path = os.path.join(root, file)
+#                 md_paths.append(md_path)
+#     return md_paths
+
+def get_md_paths(directory, limits=None):
     md_paths = []
+
     for root, _, files in os.walk(directory):
+        if limits:
+            path_parts = root.split(os.sep)
+            if not any(name in path_parts for name in globals()[limits]):
+                continue
+
         for file in files:
             if file.endswith('.md'):
                 md_path = os.path.join(root, file)
                 md_paths.append(md_path)
+
     return md_paths
 
 
-def replace_patterns(md_path):
+def delete_patterns(md_path):
     with open(md_path, "r", encoding="utf-8") as file:
         content = file.read()
 
@@ -46,6 +65,34 @@ def replace_patterns(md_path):
     with open(md_path, "w", encoding="utf-8") as file:
         file.write(new_content)
         print(f'Обновленный файл сохранен.')
+
+
+def add_interfaces_templates(path):
+    with open(path, "r", encoding="utf-8") as file:
+        lines = file.readlines()
+
+    insert_index = 1
+    template = [
+        '***\n',
+        '```url\n',
+        'github.com/jmuriki/WorthGrid/wiki/\n',
+        '```\n',
+        '# Интерфейс :\n',
+        '- [ ] Вид интерфейса:...\n',
+        '\n',
+        '***\n',
+        '```url\n',
+        'github.com/jmuriki/WorthGrid/wiki/\n',
+        '```\n',
+        '# Пользователь Интерфейса хочет...\n',
+        '- [ ] Тип пользователя:...\n',
+    ]
+    for line in template:
+        lines.insert(insert_index, line)
+        insert_index += 1
+
+    with open(path, 'w', encoding='utf-8') as file:
+        file.writelines(lines)
 
 
 def get_page_name(md_path):
@@ -110,10 +157,14 @@ def process_md(lines, md_path, page_name):
 def main():
     parser = create_parser()
     args = parser.parse_args()
-    md_paths = get_md_paths(args.path)
 
+    interfaces_paths = get_md_paths(args.path, 'INTERFACES_PATHS')
+    for path in interfaces_paths:
+        add_interfaces_templates(path)
+
+    md_paths = get_md_paths(args.path)
     for md_path in md_paths:
-        replace_patterns(md_path)
+        delete_patterns(md_path)
         page_name = get_page_name(md_path)
         lines = get_lines(md_path, page_name)
         process_md(lines, md_path, page_name)

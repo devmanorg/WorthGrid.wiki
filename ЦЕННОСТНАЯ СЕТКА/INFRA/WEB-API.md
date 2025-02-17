@@ -1,4 +1,17 @@
 #WEB-API
+***
+```url
+github.com/jmuriki/WorthGrid/wiki/WEB-API#интерфейс-
+```
+# Интерфейс :
+- [ ] Вид интерфейса:...
+
+***
+```url
+github.com/jmuriki/WorthGrid/wiki/WEB-API#пользователь-интерфейса-хочет
+```
+# Пользователь Интерфейса хочет...
+- [ ] Тип пользователя:...
 
 ***
 ```url

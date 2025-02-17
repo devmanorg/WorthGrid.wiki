@@ -1,4 +1,17 @@
 #CODEBASE-TS
+***
+```url
+github.com/jmuriki/WorthGrid/wiki/CODEBASE-TS#интерфейс-
+```
+# Интерфейс :
+- [ ] Вид интерфейса:...
+
+***
+```url
+github.com/jmuriki/WorthGrid/wiki/CODEBASE-TS#пользователь-интерфейса-хочет
+```
+# Пользователь Интерфейса хочет...
+- [ ] Тип пользователя:...
 
 ***
 ```url

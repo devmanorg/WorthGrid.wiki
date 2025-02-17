@@ -1,4 +1,17 @@
 #CHAT-BOT-VK
+***
+```url
+github.com/jmuriki/WorthGrid/wiki/CHAT-BOT-VK#интерфейс-
+```
+# Интерфейс :
+- [ ] Вид интерфейса:...
+
+***
+```url
+github.com/jmuriki/WorthGrid/wiki/CHAT-BOT-VK#пользователь-интерфейса-хочет
+```
+# Пользователь Интерфейса хочет...
+- [ ] Тип пользователя:...
 
 ***
 ```url

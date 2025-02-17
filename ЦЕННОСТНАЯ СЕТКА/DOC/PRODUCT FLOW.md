@@ -1,4 +1,17 @@
 #PRODUCT-FLOW
+***
+```url
+github.com/jmuriki/WorthGrid/wiki/PRODUCT-FLOW#интерфейс-
+```
+# Интерфейс :
+- [ ] Вид интерфейса:...
+
+***
+```url
+github.com/jmuriki/WorthGrid/wiki/PRODUCT-FLOW#пользователь-интерфейса-хочет
+```
+# Пользователь Интерфейса хочет...
+- [ ] Тип пользователя:...
 
 ***
 ```url

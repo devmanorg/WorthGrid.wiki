@@ -1,4 +1,17 @@
 #INSTALLATION
+***
+```url
+github.com/jmuriki/WorthGrid/wiki/INSTALLATION#интерфейс-
+```
+# Интерфейс :
+- [ ] Вид интерфейса:...
+
+***
+```url
+github.com/jmuriki/WorthGrid/wiki/INSTALLATION#пользователь-интерфейса-хочет
+```
+# Пользователь Интерфейса хочет...
+- [ ] Тип пользователя:...
 
 ***
 ```url

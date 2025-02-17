@@ -1,5 +1,4 @@
 ***
-
 ```url
 github.com/jmuriki/WorthGrid/wiki/MARKDOWN-DOC#обратная-связь
 ```

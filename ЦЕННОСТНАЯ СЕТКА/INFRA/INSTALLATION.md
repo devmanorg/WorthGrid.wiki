@@ -1,5 +1,4 @@
 ***
-
 ```url
 github.com/jmuriki/WorthGrid/wiki/INSTALLATION#обратная-связь
 ```

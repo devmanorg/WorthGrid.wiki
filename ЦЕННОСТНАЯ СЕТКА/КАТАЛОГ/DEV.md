@@ -1,5 +1,5 @@
 #DEV
-
+***
 ```url
 github.com/jmuriki/WorthGrid/wiki/DEV#интерфейсы-разработки
 ```
@@ -16,7 +16,6 @@ github.com/jmuriki/WorthGrid/wiki/DEV#интерфейсы-разработки
 **[[ЦЕННОСТНАЯ СЕТКА/КАТАЛОГ/ИНТЕРФЕЙСЫ|КАТАЛОГ ИНТЕРФЕЙСОВ]]**
 
 ***
-
 ```url
 github.com/jmuriki/WorthGrid/wiki/DEV#обратная-связь
 ```

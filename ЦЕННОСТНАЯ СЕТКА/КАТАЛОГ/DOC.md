@@ -1,5 +1,5 @@
 #DOC
-
+***
 ```url
 github.com/jmuriki/WorthGrid/wiki/DOC#интерфейсы-документации
 ```
@@ -14,7 +14,6 @@ github.com/jmuriki/WorthGrid/wiki/DOC#интерфейсы-документац�
 **[[ЦЕННОСТНАЯ СЕТКА/КАТАЛОГ/ИНТЕРФЕЙСЫ|КАТАЛОГ ИНТЕРФЕЙСОВ]]**
 
 ***
-
 ```url
 github.com/jmuriki/WorthGrid/wiki/DOC#обратная-связь
 ```

@@ -1,5 +1,4 @@
 ***
-
 ```url
 github.com/jmuriki/WorthGrid/wiki/CHAT-BOT-Telegram#обратная-связь
 ```

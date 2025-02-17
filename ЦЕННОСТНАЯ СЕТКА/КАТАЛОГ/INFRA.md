@@ -1,5 +1,5 @@
 #INFRA
-
+***
 ```url
 github.com/jmuriki/WorthGrid/wiki/INFRA#интерфейсы-it-инфраструктуры
 ```
@@ -16,7 +16,6 @@ github.com/jmuriki/WorthGrid/wiki/INFRA#интерфейсы-it-инфрастр
 **[[ЦЕННОСТНАЯ СЕТКА/КАТАЛОГ/ИНТЕРФЕЙСЫ|КАТАЛОГ ИНТЕРФЕЙСОВ]]**
 
 ***
-
 ```url
 github.com/jmuriki/WorthGrid/wiki/INFRA#обратная-связь
 ```

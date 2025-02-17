@@ -1,5 +1,4 @@
 #CLI
-
 ***
 ```url
 github.com/jmuriki/WorthGrid/wiki/CLI#интерфейс-командной-строки

@@ -1,5 +1,4 @@
 ***
-
 ```url
 github.com/jmuriki/WorthGrid/wiki/USER-DOC#обратная-связь
 ```

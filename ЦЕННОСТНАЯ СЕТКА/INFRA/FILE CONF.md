@@ -1,3 +1,5 @@
+#FILE-CONF
+
 ***
 ```url
 github.com/jmuriki/WorthGrid/wiki/FILE-CONF#обратная-связь

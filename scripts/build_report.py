@@ -130,7 +130,7 @@ def get_report_lines(md_filepaths):
 
 def create_report(marked_lines, name):
     timestamp = datetime.now().strftime('%Y-%m-%d_%H-%M-%S')
-    report_file_path = os.path.join(BASE_DIR, f'{timestamp}_{name}.md')
+    report_file_path = os.path.join(BASE_DIR, '..', 'reports', f'{timestamp}_{name}.md')
 
     with open(report_file_path, 'w', encoding='utf-8') as file:
         file.writelines(line + '\n' for line in marked_lines)

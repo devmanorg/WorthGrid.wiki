@@ -1,10 +1,3 @@
-#WEB-API
-
-```url
-github.com/jmuriki/WorthGrid/wiki/WEB-API#**coming-soon**
-```
-# **Coming soon...**
-
 ***
 
 ```url

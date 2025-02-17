@@ -1,10 +1,3 @@
-#LIB
-
-```url
-github.com/jmuriki/WorthGrid/wiki/LIB#**coming-soon**
-```
-# **Coming soon...**
-
 ***
 
 ```url

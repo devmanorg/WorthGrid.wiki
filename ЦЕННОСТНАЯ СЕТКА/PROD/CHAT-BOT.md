@@ -1,10 +1,3 @@
-#CHAT-BOT
-
-```url
-github.com/jmuriki/WorthGrid/wiki/CHAT-BOT#**coming-soon**
-```
-# **Coming soon...**
-
 ***
 
 ```url

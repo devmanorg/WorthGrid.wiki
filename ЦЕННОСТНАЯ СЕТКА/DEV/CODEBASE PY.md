@@ -1,10 +1,3 @@
-#CODEBASE-PY
-
-```url
-github.com/jmuriki/WorthGrid/wiki/CODEBASE-PY#**coming-soon**
-```
-# **Coming soon...**
-
 ***
 
 ```url

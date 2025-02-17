@@ -1,10 +1,3 @@
-#MARKDOWN-DOC
-
-```url
-github.com/jmuriki/WorthGrid/wiki/MARKDOWN-DOC#**coming-soon**
-```
-# **Coming soon...**
-
 ***
 
 ```url

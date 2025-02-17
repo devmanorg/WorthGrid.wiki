@@ -1,10 +1,3 @@
-#DB
-
-```url
-github.com/jmuriki/WorthGrid/wiki/DB#**coming-soon**
-```
-# **Coming soon...**
-
 ***
 
 ```url

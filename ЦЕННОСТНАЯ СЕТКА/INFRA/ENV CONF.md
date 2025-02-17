@@ -1,10 +1,3 @@
-#ENV-CONF
-
-```url
-github.com/jmuriki/WorthGrid/wiki/ENV-CONF#**coming-soon**
-```
-# **Coming soon...**
-
 ***
 
 ```url

@@ -1,10 +1,3 @@
-#MOBILE
-
-```url
-github.com/jmuriki/WorthGrid/wiki/MOBILE#**coming-soon**
-```
-# **Coming soon...**
-
 ***
 
 ```url

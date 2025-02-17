@@ -1,10 +1,3 @@
-#FILE-CONF
-
-```url
-github.com/jmuriki/WorthGrid/wiki/FILE-CONF#**coming-soon**
-```
-# **Coming soon...**
-
 ***
 
 ```url

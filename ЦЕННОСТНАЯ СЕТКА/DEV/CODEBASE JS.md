@@ -1,10 +1,3 @@
-#CODEBASE-JS
-
-```url
-github.com/jmuriki/WorthGrid/wiki/CODEBASE-JS#**coming-soon**
-```
-# **Coming soon...**
-
 ***
 
 ```url

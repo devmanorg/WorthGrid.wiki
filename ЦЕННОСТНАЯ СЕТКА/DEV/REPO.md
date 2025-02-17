@@ -1,10 +1,3 @@
-#REPO
-
-```url
-github.com/jmuriki/WorthGrid/wiki/REPO#**coming-soon**
-```
-# **Coming soon...**
-
 ***
 
 ```url

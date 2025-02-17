@@ -1,10 +1,3 @@
-#DOCKER
-
-```url
-github.com/jmuriki/WorthGrid/wiki/DOCKER#**coming-soon**
-```
-# **Coming soon...**
-
 ***
 
 ```url

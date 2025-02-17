@@ -1,10 +1,3 @@
-#PRODUCT-FLOW
-
-```url
-github.com/jmuriki/WorthGrid/wiki/PRODUCT-FLOW#**coming-soon**
-```
-# **Coming soon...**
-
 ***
 
 ```url

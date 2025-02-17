@@ -1,10 +1,3 @@
-#WEB-Django-Admin
-
-```url
-github.com/jmuriki/WorthGrid/wiki/WEB-Django-Admin#**coming-soon**
-```
-# **Coming soon...**
-
 ***
 
 ```url

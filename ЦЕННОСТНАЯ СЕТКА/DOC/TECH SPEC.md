@@ -1,10 +1,3 @@
-#TECH-SPEC
-
-```url
-github.com/jmuriki/WorthGrid/wiki/TECH-SPEC#**coming-soon**
-```
-# **Coming soon...**
-
 ***
 
 ```url

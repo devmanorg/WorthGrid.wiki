@@ -16,6 +16,13 @@ github.com/jmuriki/WorthGrid/wiki/DOCKER#чего-хочет-пользоват�
 
 ***
 ```url
+github.com/jmuriki/WorthGrid/wiki/DOCKER#анти-паттерны
+```
+# АНТИ-ПАТТЕРНЫ
+- [ ] Анти-паттерны:
+
+***
+```url
 github.com/jmuriki/WorthGrid/wiki/DOCKER#справка
 ```
 # СПРАВКА

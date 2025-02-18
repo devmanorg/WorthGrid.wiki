@@ -16,6 +16,13 @@ github.com/jmuriki/WorthGrid/wiki/FILE-CONF#чего-хочет-пользова
 
 ***
 ```url
+github.com/jmuriki/WorthGrid/wiki/FILE-CONF#анти-паттерны
+```
+# АНТИ-ПАТТЕРНЫ
+- [ ] Анти-паттерны:
+
+***
+```url
 github.com/jmuriki/WorthGrid/wiki/FILE-CONF#справка
 ```
 # СПРАВКА

@@ -16,6 +16,13 @@ github.com/jmuriki/WorthGrid/wiki/MARKDOWN-DOC#чего-хочет-пользо�
 
 ***
 ```url
+github.com/jmuriki/WorthGrid/wiki/MARKDOWN-DOC#анти-паттерны
+```
+# АНТИ-ПАТТЕРНЫ
+- [ ] Анти-паттерны:
+
+***
+```url
 github.com/jmuriki/WorthGrid/wiki/MARKDOWN-DOC#справка
 ```
 # СПРАВКА

@@ -16,6 +16,13 @@ github.com/jmuriki/WorthGrid/wiki/LIB#чего-хочет-пользовател
 
 ***
 ```url
+github.com/jmuriki/WorthGrid/wiki/LIB#анти-паттерны
+```
+# АНТИ-ПАТТЕРНЫ
+- [ ] Анти-паттерны:
+
+***
+```url
 github.com/jmuriki/WorthGrid/wiki/LIB#справка
 ```
 # СПРАВКА

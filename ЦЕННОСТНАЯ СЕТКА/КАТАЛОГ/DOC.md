@@ -1,4 +1,5 @@
 #DOC
+
 ***
 ```url
 github.com/jmuriki/WorthGrid/wiki/DOC#интерфейсы-документации

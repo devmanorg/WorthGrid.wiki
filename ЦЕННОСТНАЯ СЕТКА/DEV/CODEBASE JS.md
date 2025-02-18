@@ -16,6 +16,13 @@ github.com/jmuriki/WorthGrid/wiki/CODEBASE-JS#чего-хочет-пользов
 
 ***
 ```url
+github.com/jmuriki/WorthGrid/wiki/CODEBASE-JS#анти-паттерны
+```
+# АНТИ-ПАТТЕРНЫ
+- [ ] Анти-паттерны:
+
+***
+```url
 github.com/jmuriki/WorthGrid/wiki/CODEBASE-JS#справка
 ```
 # СПРАВКА

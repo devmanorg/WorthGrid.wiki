@@ -16,6 +16,13 @@ github.com/jmuriki/WorthGrid/wiki/CODEBASE-PY#чего-хочет-пользов
 
 ***
 ```url
+github.com/jmuriki/WorthGrid/wiki/CODEBASE-PY#анти-паттерны
+```
+# АНТИ-ПАТТЕРНЫ
+- [ ] Анти-паттерны:
+
+***
+```url
 github.com/jmuriki/WorthGrid/wiki/CODEBASE-PY#справка
 ```
 # СПРАВКА

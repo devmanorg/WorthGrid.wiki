@@ -44,7 +44,7 @@ def get_interface_name(md_path):
     return name
 
 
-def get_report_lines(md_filepaths):
+def get_report_lines(md_filepaths, is_detailed):
     report_lines = []
 
     for md_path in md_filepaths:
@@ -56,22 +56,22 @@ def get_report_lines(md_filepaths):
 
         for index, line in enumerate(lines):
 
-            if 'Типичная история' in line:
+            if CASE in line:
                 case_line = line
                 case_line_index = index
-            elif 'Ключевая функция' in line:
+            elif FUNCTION in line:
                 case_line = ''
                 case_line_index = None
                 function_line = line
                 function_line_index = index
-            elif 'Тип пользователя' in line:
+            elif USER in line:
                 case_line = ''
                 case_line_index = None
                 function_line = ''
                 function_line_index = None
                 user_line = line
                 user_line_index = index
-            elif 'Вид интерфейса' in line:
+            elif INTERFACE in line:
                 case_line = ''
                 case_line_index = None
                 function_line = ''
@@ -111,7 +111,9 @@ def get_report_lines(md_filepaths):
                     case_line = ''
                     case_line_index = None
 
-                if any(keyword in line for keyword in ELEMENTS):
+                if is_detailed:
+                    marked_lines.append(f'{line.strip()}')
+                elif any(keyword in line for keyword in ELEMENTS):
                     marked_lines.append(f'{line.strip()}')
 
             new_lines.append(line)
@@ -128,6 +130,22 @@ def get_report_lines(md_filepaths):
     return report_lines
 
 
+def refine_report_lines(report_lines):
+    if report_lines:
+        for index, line in enumerate(report_lines):
+            if INTERFACE in line:
+                report_lines[index] = f"{line}"#.replace('- [x] ', '')
+            if USER in line:
+                report_lines[index] = f"    {line}"#.replace('- [x] ', '')
+            elif FUNCTION in line:
+                report_lines[index] = f"        {line}"#.replace('- [x] ', '')
+            elif CASE in line:
+                report_lines[index] = f"            {line}"#.replace('- [x] ', '')
+            elif not INTERFACE in line and '- [x]' in line:
+                report_lines[index] = f"                {line}"
+    return report_lines
+
+
 def create_report(marked_lines, name):
     timestamp = datetime.now().strftime('%Y-%m-%d_%H-%M-%S')
     report_file_path = os.path.join(BASE_DIR, '..', 'reports', f'{timestamp}_{name}.md')
@@ -135,7 +153,7 @@ def create_report(marked_lines, name):
     with open(report_file_path, 'w', encoding='utf-8') as file:
         file.writelines(line + '\n' for line in marked_lines)
 
-    return f'Обнаружено {len(marked_lines)} отмеченных элементов ЦС. Итог сохранён в {report_file_path}'
+    return report_file_path
 
 
 def clear_check_boxes(md_filepaths):
@@ -151,24 +169,27 @@ def main():
     parser = create_parser()
     args = parser.parse_args()
 
-    needs_to_clear = args.clear
+    is_clear = args.clear
     is_detailed = args.detailed
     report_name = args.name
-    only_preview = args.preview
+    is_preview = args.preview
 
     md_filepaths = find_md_files()
-    report_lines = get_report_lines(md_filepaths)
+    report_lines = get_report_lines(md_filepaths, is_detailed)
+    refined_lines = refine_report_lines(report_lines)
 
-    if report_lines and only_preview:
-        print('\n'.join(report_lines))
-    elif report_lines:
-        success_msg = create_report(report_lines, report_name)
+    if refined_lines and is_preview:
+        print('\n'.join(refined_lines))
+    elif refined_lines:
+        report_file_path = create_report(refined_lines, report_name)
+        print(f'Обнаружено {len(refined_lines)} задействованных элементов ЦС.')
         print('Отчёт успешно сформирован.')
-        print(success_msg)
+        print('Полный путь к отчёту:')
+        print(f'"{report_file_path}"')
     else:
         print('Все чек-боксы пусты. Формирование отчёта приостановлено.')
 
-    if needs_to_clear:
+    if is_clear and refined_lines:
         clear_check_boxes(md_filepaths)
         print('Чек-боксы успешно сброшены.')
 

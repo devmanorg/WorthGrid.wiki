@@ -16,6 +16,13 @@ github.com/jmuriki/WorthGrid/wiki/CHAT-BOT-Telegram#чего-хочет-поль
 
 ***
 ```url
+github.com/jmuriki/WorthGrid/wiki/CHAT-BOT-Telegram#анти-паттерны
+```
+# АНТИ-ПАТТЕРНЫ
+- [ ] Анти-паттерны:
+
+***
+```url
 github.com/jmuriki/WorthGrid/wiki/CHAT-BOT-Telegram#справка
 ```
 # СПРАВКА

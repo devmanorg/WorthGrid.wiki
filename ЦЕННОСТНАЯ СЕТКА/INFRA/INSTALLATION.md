@@ -16,6 +16,13 @@ github.com/jmuriki/WorthGrid/wiki/INSTALLATION#чего-хочет-пользо�
 
 ***
 ```url
+github.com/jmuriki/WorthGrid/wiki/INSTALLATION#анти-паттерны
+```
+# АНТИ-ПАТТЕРНЫ
+- [ ] Анти-паттерны:
+
+***
+```url
 github.com/jmuriki/WorthGrid/wiki/INSTALLATION#справка
 ```
 # СПРАВКА

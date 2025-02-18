@@ -16,6 +16,13 @@ github.com/jmuriki/WorthGrid/wiki/WEB-Django-Admin#чего-хочет-поль�
 
 ***
 ```url
+github.com/jmuriki/WorthGrid/wiki/WEB-Django-Admin#анти-паттерны
+```
+# АНТИ-ПАТТЕРНЫ
+- [ ] Анти-паттерны:
+
+***
+```url
 github.com/jmuriki/WorthGrid/wiki/WEB-Django-Admin#справка
 ```
 # СПРАВКА

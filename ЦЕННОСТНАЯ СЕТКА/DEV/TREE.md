@@ -16,6 +16,13 @@ github.com/jmuriki/WorthGrid/wiki/TREE#чего-хочет-пользовате�
 
 ***
 ```url
+github.com/jmuriki/WorthGrid/wiki/TREE#анти-паттерны
+```
+# АНТИ-ПАТТЕРНЫ
+- [ ] Анти-паттерны:
+
+***
+```url
 github.com/jmuriki/WorthGrid/wiki/TREE#справка
 ```
 # СПРАВКА

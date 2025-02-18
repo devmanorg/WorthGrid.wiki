@@ -16,6 +16,13 @@ github.com/jmuriki/WorthGrid/wiki/CHAT-BOT#чего-хочет-пользова�
 
 ***
 ```url
+github.com/jmuriki/WorthGrid/wiki/CHAT-BOT#анти-паттерны
+```
+# АНТИ-ПАТТЕРНЫ
+- [ ] Анти-паттерны:
+
+***
+```url
 github.com/jmuriki/WorthGrid/wiki/CHAT-BOT#справка
 ```
 # СПРАВКА

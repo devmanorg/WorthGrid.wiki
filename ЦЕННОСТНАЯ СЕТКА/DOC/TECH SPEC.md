@@ -16,6 +16,13 @@ github.com/jmuriki/WorthGrid/wiki/TECH-SPEC#чего-хочет-пользова
 
 ***
 ```url
+github.com/jmuriki/WorthGrid/wiki/TECH-SPEC#анти-паттерны
+```
+# АНТИ-ПАТТЕРНЫ
+- [ ] Анти-паттерны:
+
+***
+```url
 github.com/jmuriki/WorthGrid/wiki/TECH-SPEC#справка
 ```
 # СПРАВКА

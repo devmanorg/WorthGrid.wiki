@@ -16,6 +16,13 @@ github.com/jmuriki/WorthGrid/wiki/MOBILE#чего-хочет-пользоват�
 
 ***
 ```url
+github.com/jmuriki/WorthGrid/wiki/MOBILE#анти-паттерны
+```
+# АНТИ-ПАТТЕРНЫ
+- [ ] Анти-паттерны:
+
+***
+```url
 github.com/jmuriki/WorthGrid/wiki/MOBILE#справка
 ```
 # СПРАВКА

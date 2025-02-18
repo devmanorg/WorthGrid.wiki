@@ -16,6 +16,13 @@ github.com/jmuriki/WorthGrid/wiki/TECH-DOC#чего-хочет-пользова�
 
 ***
 ```url
+github.com/jmuriki/WorthGrid/wiki/TECH-DOC#анти-паттерны
+```
+# АНТИ-ПАТТЕРНЫ
+- [ ] Анти-паттерны:
+
+***
+```url
 github.com/jmuriki/WorthGrid/wiki/TECH-DOC#справка
 ```
 # СПРАВКА

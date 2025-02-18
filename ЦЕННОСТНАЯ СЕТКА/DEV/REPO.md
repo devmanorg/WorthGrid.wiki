@@ -16,6 +16,13 @@ github.com/jmuriki/WorthGrid/wiki/REPO#чего-хочет-пользовате�
 
 ***
 ```url
+github.com/jmuriki/WorthGrid/wiki/REPO#анти-паттерны
+```
+# АНТИ-ПАТТЕРНЫ
+- [ ] Анти-паттерны:
+
+***
+```url
 github.com/jmuriki/WorthGrid/wiki/REPO#справка
 ```
 # СПРАВКА

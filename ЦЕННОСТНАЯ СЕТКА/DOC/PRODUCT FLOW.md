@@ -16,6 +16,13 @@ github.com/jmuriki/WorthGrid/wiki/PRODUCT-FLOW#чего-хочет-пользо�
 
 ***
 ```url
+github.com/jmuriki/WorthGrid/wiki/PRODUCT-FLOW#анти-паттерны
+```
+# АНТИ-ПАТТЕРНЫ
+- [ ] Анти-паттерны:
+
+***
+```url
 github.com/jmuriki/WorthGrid/wiki/PRODUCT-FLOW#справка
 ```
 # СПРАВКА

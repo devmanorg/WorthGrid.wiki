@@ -162,4 +162,4 @@ cython_debug/
 # This project
 .DS_Store
 .obsidian
-report*.md
+*_*.md

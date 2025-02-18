@@ -167,9 +167,11 @@ def refine_report_lines(report_lines):
 
 def create_report(marked_lines, name):
     timestamp = datetime.now().strftime('%Y-%m-%d_%H-%M-%S')
-    report_file_path = os.path.join(BASE_DIR, '..', 'reports', f'{timestamp}_{name}.md')
 
-    os.makedirs(report_file_path, exist_ok=True)
+    reports_directory = os.path.join(BASE_DIR, '..', 'reports')
+    os.makedirs(reports_directory, exist_ok=True)
+
+    report_file_path = os.path.join(reports_directory, f'{timestamp}_{name}.md')
 
     with open(report_file_path, 'w', encoding='utf-8') as file:
         file.writelines(line + '\n' for line in marked_lines)

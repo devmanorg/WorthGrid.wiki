@@ -185,7 +185,8 @@ def get_report_lines(md_filepaths, is_detailed):
                 report_lines.extend('\n')
             report_lines.extend(marked_lines)
 
-    return report_lines
+    refined_lines = refine_report_lines(report_lines)
+    return refined_lines
 
 
 def refine_report_lines(report_lines):
@@ -247,19 +248,18 @@ def main():
     is_preview = args.preview
     is_update = args.update
 
-    check_msg = check_repo_updates()
-    print(check_msg)
-    if not is_update and 'доступна' in check_msg:
+    check_updates_msg = check_repo_updates()
+    print(check_updates_msg)
+    if not is_update and 'доступна' in check_updates_msg:
         print('Запустите скрипт с флагом "-u" для обновления.')
 
     md_filepaths = find_md_files()
     report_lines = get_report_lines(md_filepaths, is_detailed)
-    refined_lines = refine_report_lines(report_lines)
 
-    if refined_lines and is_preview:
-        print('\n'.join(refined_lines))
-    elif refined_lines:
-        report_file_path = create_report(refined_lines, report_name)
+    if report_lines and is_preview:
+        print('\n'.join(report_lines))
+    elif report_lines:
+        report_file_path = create_report(report_lines, report_name)
         print('Отчёт успешно сформирован.')
         print('Полный путь к отчёту:')
         print(f'"{report_file_path}"')
@@ -269,11 +269,11 @@ def main():
     if is_erase:
         result_msg = erase_changes()
         print(result_msg)
-    elif is_clear and refined_lines:
+    elif is_clear and report_lines:
         clear_check_boxes(md_filepaths)
         print('Чек-боксы успешно сброшены.')
 
-    if is_update and 'доступна' in check_msg:
+    if is_update and 'доступна' in check_updates_msg:
         update_msg = get_repo_updates()
         print(update_msg)
 

@@ -2,7 +2,7 @@
 
 ***
 ```url
-github.com/jmuriki/WorthGrid/wiki/CODEBASE#интерфейс-
+github.com/jmuriki/WorthGrid/wiki/CODEBASE#интерфейс
 ```
 # Интерфейс :
 - [ ] Вид интерфейса: 

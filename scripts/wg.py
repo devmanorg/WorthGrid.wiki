@@ -25,6 +25,7 @@ def create_parser():
     parser = argparse.ArgumentParser(description='Скрипт для обновления репозитория Ценностной Сетки (WorthGrid) и создания отчётов.')
     parser.add_argument('-c', '--clear', action='store_true', help='Обнулить чек-боксы.')
     parser.add_argument('-d', '--detailed', action='store_true', help='Детальный отчёт.')
+    parser.add_argument('-e', '--erase', action='store_true', help='Стереть изменения.')
     parser.add_argument('-n', '--name', type=str, default='ЦС_отчёт', help='Задать название отчёта.')
     parser.add_argument('-p', '--preview', action='store_true', help='Только превью отчёта.')
     parser.add_argument('-u', '--update', action='store_true', help='Обновить репозиторий ЦС.')
@@ -74,7 +75,13 @@ def get_repo_updates(remote='origin', branch='master'):
             subprocess.run(['git', 'pull'], stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True, text=True)
             msg = 'Теперь у вас установлена свежая версия Ценностной Сетки.'
         except subprocess.CalledProcessError:
-            msg = 'Ошибка: Попробуйте скачать обновление репозитория вручную.'
+            try:
+                subprocess.run(['git', 'stash'], stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True, text=True)
+                subprocess.run(['git', 'pull'], stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True, text=True)
+                # subprocess.run(['git', 'stash', 'pop'], stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True, text=True)
+                msg = 'Теперь у вас установлена свежая версия Ценностной Сетки. Внесённые ранее изменения можно вернуть с помощью команды "git shash pop".'
+            except subprocess.CalledProcessError:
+                msg = 'Ошибка: Попробуйте скачать обновление репозитория вручную.'
 
     return msg
 
@@ -211,6 +218,15 @@ def create_report(marked_lines, name):
     return report_file_path
 
 
+def erase_changes(remote='origin', branch='master'):
+    try:
+        subprocess.run(['git', 'reset', '--hard', f'{remote}/{branch}'], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        msg = 'Все изменения в репозитории сброшены.'
+    except subprocess.CalledProcessError:
+        msg = 'Ошибка: Проверьте, что репозиторий корректен и Git установлен.'
+    return msg
+
+
 def clear_check_boxes(md_filepaths):
     for md_path in md_filepaths:
         with open(md_path, 'r+', encoding='utf-8') as file:
@@ -226,18 +242,15 @@ def main():
 
     is_clear = args.clear
     is_detailed = args.detailed
+    is_erase = args.erase
     report_name = args.name
     is_preview = args.preview
     is_update = args.update
 
     check_msg = check_repo_updates()
     print(check_msg)
-
     if not is_update and 'доступна' in check_msg:
         print('Запустите скрипт с флагом "-u" для обновления.')
-    elif is_update and 'доступна' in check_msg:
-        update_msg = get_repo_updates()
-        print(update_msg)
 
     md_filepaths = find_md_files()
     report_lines = get_report_lines(md_filepaths, is_detailed)
@@ -253,9 +266,16 @@ def main():
     else:
         print('Все чек-боксы пусты. Формирование отчёта приостановлено.')
 
-    if is_clear and refined_lines:
+    if is_erase:
+        result_msg = erase_changes()
+        print(result_msg)
+    elif is_clear and refined_lines:
         clear_check_boxes(md_filepaths)
         print('Чек-боксы успешно сброшены.')
+
+    if is_update and 'доступна' in check_msg:
+        update_msg = get_repo_updates()
+        print(update_msg)
 
 if __name__ == '__main__':
     main()

@@ -22,29 +22,61 @@ ELEMENTS = [INTERFACE, USER, FUNCTION, CASE, ANTI_PATTERN]
 
 
 def create_parser():
-    parser = argparse.ArgumentParser(description="Скрипт для работы с репозиторием ЦС и создания отчётов.")
+    parser = argparse.ArgumentParser(description='Скрипт для обновления репозитория Ценностной Сетки (WorthGrid) и создания отчётов.')
     parser.add_argument('-c', '--clear', action='store_true', help='Обнулить чек-боксы.')
     parser.add_argument('-d', '--detailed', action='store_true', help='Детальный отчёт.')
     parser.add_argument('-n', '--name', type=str, default='ЦС_отчёт', help='Задать название отчёта.')
-    parser.add_argument('-p', '--preview', action='store_true', help='Только превью.')
-    parser.add_argument('-u', '--update', action='store_true', help='Обновить репозиторий.')
+    parser.add_argument('-p', '--preview', action='store_true', help='Только превью отчёта.')
+    parser.add_argument('-u', '--update', action='store_true', help='Обновить репозиторий ЦС.')
     return parser
 
 
-def check_updates(is_update=False, remote='origin', branch='master'):
+def check_repo_updates(remote='origin', branch='master'):
     try:
         subprocess.run(['git', 'fetch', remote], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
-        local_commit = subprocess.check_output(['git', 'rev-parse', branch]).strip().decode('utf-8')
-        remote_commit = subprocess.check_output(['git', 'rev-parse', f'{remote}/{branch}']).strip().decode('utf-8')
-
-        if local_commit != remote_commit:
-            print('Доступна свежая версия Ценностной Сетки. Запустите скрипт с флагом "-u".')
-        else:
-            print('У вас установлена свежая версия Ценностной Сетки.')
-
+        # Подсчитываем количество коммитов, которые есть в удалённом репозитории, но отсутствуют локально
+        new_commits_cmd = ['git', 'rev-list', '--count', f'{branch}..{remote}/{branch}']
+        new_commits = subprocess.check_output(new_commits_cmd).strip().decode('utf-8')
     except subprocess.CalledProcessError:
-        raise "Ошибка: Проверьте, что репозиторий корректен и Git установлен."
+        msg = 'Ошибка: Проверьте, что репозиторий корректен и Git установлен.'
+
+    try:
+        commits_to_pull = int(new_commits)
+    except ValueError:
+        commits_to_pull = 0
+
+    if commits_to_pull:
+        msg = 'Cвежая версия Ценностной Сетки доступна для скачивания.'
+    else:
+        msg = 'У вас установлена свежая версия Ценностной Сетки.'
+
+    return msg
+
+
+def get_repo_updates(remote='origin', branch='master'):
+    try:
+        # Подсчитываем количество коммитов, которые есть локально, но не запушены в удалённый репозиторий
+        ahead_commits_cmd = ['git', 'rev-list', '--count', f'{remote}/{branch}..{branch}']
+        ahead_commits = subprocess.check_output(ahead_commits_cmd).strip().decode('utf-8')
+    except subprocess.CalledProcessError:
+        msg = 'Ошибка: Проверьте, что репозиторий корректен и Git установлен.'
+
+    try:
+        commits_to_push = int(ahead_commits)
+    except ValueError:
+        commits_to_push = 0
+
+    if commits_to_push:
+        msg = 'Предупреждение: у вас есть незапушенные коммиты! Обновите репозиторий вручную.'
+    else:
+        try:
+            subprocess.run(['git', 'pull'], stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True, text=True)
+            msg = 'Теперь у вас установлена свежая версия Ценностной Сетки.'
+        except subprocess.CalledProcessError:
+            msg = 'Ошибка: Попробуйте скачать обновление репозитория вручную.'
+
+    return msg
 
 
 def find_md_files():
@@ -154,7 +186,7 @@ def refine_report_lines(report_lines):
         for index, line in enumerate(report_lines):
             if INTERFACE in line:
                 report_lines[index] = f"{line}"#.replace('- [x] ', '')
-            if USER in line:
+            elif USER in line:
                 report_lines[index] = f"    {line}"#.replace('- [x] ', '')
             elif FUNCTION in line:
                 report_lines[index] = f"        {line}"#.replace('- [x] ', '')
@@ -198,7 +230,14 @@ def main():
     is_preview = args.preview
     is_update = args.update
 
-    check_updates(is_update)
+    check_msg = check_repo_updates()
+    print(check_msg)
+
+    if not is_update and 'доступна' in check_msg:
+        print('Запустите скрипт с флагом "-u" для обновления.')
+    elif is_update and 'доступна' in check_msg:
+        update_msg = get_repo_updates()
+        print(update_msg)
 
     md_filepaths = find_md_files()
     report_lines = get_report_lines(md_filepaths, is_detailed)
@@ -208,7 +247,6 @@ def main():
         print('\n'.join(refined_lines))
     elif refined_lines:
         report_file_path = create_report(refined_lines, report_name)
-        print(f'Обнаружено {len(refined_lines)} задействованных элементов ЦС.')
         print('Отчёт успешно сформирован.')
         print('Полный путь к отчёту:')
         print(f'"{report_file_path}"')

@@ -23,6 +23,13 @@ github.com/jmuriki/WorthGrid/wiki/SOURCE-CODE-PY#анти-паттерны
 
 ***
 ```url
+github.com/jmuriki/WorthGrid/wiki/SOURCE-CODE-PY#магическое-число
+```
+### Магическое число
+- [ ] Магическое число
+
+***
+```url
 github.com/jmuriki/WorthGrid/wiki/SOURCE-CODE-PY#справка
 ```
 # СПРАВКА

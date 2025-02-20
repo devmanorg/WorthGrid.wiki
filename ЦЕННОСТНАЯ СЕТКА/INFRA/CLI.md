@@ -2,7 +2,7 @@
 
 ***
 ```url
-github.com/jmuriki/WorthGrid/wiki/CLI#интерфейс-"командная-строка"
+github.com/jmuriki/WorthGrid/wiki/CLI#интерфейс-командная-строка
 ```
 # Интерфейс "Командная строка"
 - [ ] Вид интерфейса: командная строка.

@@ -96,7 +96,12 @@ def add_file_tag(base_lines, page_name):
     tag_line = f'#{page_name}\n'
     if base_lines and base_lines[0].strip() == tag_line.strip():
         return base_lines
-    return [tag_line, '\n'] + base_lines
+
+    pattern = re.compile('\*\*\*')
+    for index, line in enumerate(base_lines):
+        match = pattern.search(line)
+        if match:
+            return [tag_line, '\n'] + base_lines[index:]
 
 
 def get_lines(md_path, page_name):

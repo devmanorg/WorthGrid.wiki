@@ -1,35 +1,35 @@
-#CODEBASE
+#SOURCE-CODE
 
 ***
 ```url
-github.com/jmuriki/WorthGrid/wiki/CODEBASE#интерфейс-
+github.com/jmuriki/WorthGrid/wiki/SOURCE-CODE#интерфейс-
 ```
 # Интерфейс :
 - [ ] Вид интерфейса: 
 
 ***
 ```url
-github.com/jmuriki/WorthGrid/wiki/CODEBASE#чего-хочет-пользователь
+github.com/jmuriki/WorthGrid/wiki/SOURCE-CODE#чего-хочет-пользователь
 ```
 # Чего хочет Пользователь?
 - [ ] Тип пользователя: 
 
 ***
 ```url
-github.com/jmuriki/WorthGrid/wiki/CODEBASE#анти-паттерны
+github.com/jmuriki/WorthGrid/wiki/SOURCE-CODE#анти-паттерны
 ```
 # АНТИ-ПАТТЕРНЫ
 - [ ] Анти-паттерны:
 
 ***
 ```url
-github.com/jmuriki/WorthGrid/wiki/CODEBASE#справка
+github.com/jmuriki/WorthGrid/wiki/SOURCE-CODE#справка
 ```
 # СПРАВКА
 
 ***
 ```url
-github.com/jmuriki/WorthGrid/wiki/CODEBASE#обратная-связь
+github.com/jmuriki/WorthGrid/wiki/SOURCE-CODE#обратная-связь
 ```
 ### Обратная связь
 Если не удалось найти ничего подходящего или есть идея по улучшению, [пиши сюда](https://github.com/jmuriki/WorthGrid/wiki/Контакты).

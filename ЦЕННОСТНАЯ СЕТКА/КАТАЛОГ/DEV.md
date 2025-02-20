@@ -6,10 +6,10 @@ github.com/jmuriki/WorthGrid/wiki/DEV#интерфейсы-разработки
 ```
 # Интерфейсы Разработки
 
-- **[[CODEBASE]]** - Кодовая база
-    - **[[CODEBASE JS]]** - Кодовая база JavaScript
-    - **[[CODEBASE PY]]** - Кодовая база Python
-    - **[[CODEBASE TS]]** - Кодовая база TypeScript
+- **[[SOURCE CODE]]** - Исходный код
+    - **[[SOURCE CODE JS]]** - Исходный код JavaScript
+    - **[[SOURCE CODE PY]]** - Исходный код Python
+    - **[[SOURCE CODE TS]]** - Исходный код TypeScript
 - **[[LIB]]** - Самописная библиотека
 - **[[REPO]]** - Репозиторий с кодом
 - **[[TREE]]** - Структура каталогов

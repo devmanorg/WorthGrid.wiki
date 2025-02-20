@@ -33,7 +33,14 @@ def get_md_paths(directory, limits=None):
     return md_paths
 
 
-def delete_patterns(md_path):
+def add_interfaces_templates(path):
+    with open(path, "r", encoding="utf-8") as file:
+        lines = file.readlines()
+    with open(path, 'w', encoding='utf-8') as file:
+        file.writelines(lines)
+
+
+def remove_patterns(md_path):
     with open(md_path, "r", encoding="utf-8") as file:
         content = file.read()
 
@@ -55,34 +62,6 @@ def delete_patterns(md_path):
     with open(md_path, "w", encoding="utf-8") as file:
         file.write(new_content)
         print(f'Обновленный файл сохранен.')
-
-
-def add_interfaces_templates(path):
-    with open(path, "r", encoding="utf-8") as file:
-        lines = file.readlines()
-
-    insert_index = 1
-    template = [
-        '***\n',
-        '```url\n',
-        'github.com/jmuriki/WorthGrid/wiki/\n',
-        '```\n',
-        '# Интерфейс :\n',
-        '- [ ] Вид интерфейса:...\n',
-        '\n',
-        '***\n',
-        '```url\n',
-        'github.com/jmuriki/WorthGrid/wiki/\n',
-        '```\n',
-        '# Пользователь Интерфейса хочет...\n',
-        '- [ ] Тип пользователя:...\n',
-    ]
-    for line in template:
-        lines.insert(insert_index, line)
-        insert_index += 1
-
-    with open(path, 'w', encoding='utf-8') as file:
-        file.writelines(lines)
 
 
 def get_page_name(md_path):
@@ -111,42 +90,42 @@ def get_lines(md_path, page_name):
     return lines_with_tag
 
 
-def process_md(lines, md_path, page_name):
-    new_lines = []
+def get_header_url(header_match, page_name):
+    symbols_to_remove = '.,:!?\'"'
     page_url = f'{BASE_WIKI_URL}{page_name}'
-    header_pattern = re.compile(r'^(#+)\s(.+)')
+    header_text = header_match.group(2).lower().replace(' ', '-')
+    for symbol in symbols_to_remove:
+        header_text = header_text.replace(symbol, '')
+    header_url = f'```url\n{page_url}#{header_text}\n```\n'
+    return header_url
+
+
+def renew_links(lines, md_path, page_name):
+    new_lines = []
+
     url_pattern = re.compile(r'^```url')
-    num_lines = len(lines)
-    line_num = 0
-    while line_num < num_lines:
-        line = lines[line_num]
+    header_pattern = re.compile(r'^(#+)\s(.+)')
+
+    total_lines = len(lines)
+    next_line_num = 0
+    while next_line_num < total_lines:
+        line = lines[next_line_num]
+
         url_match = url_pattern.match(line)
         if url_match:
-            line_num += 3
-        else:
-            new_lines.append(line)
-            header_match = header_pattern.match(line)
-            if header_match:
-                header_text = header_match.group(2).lower().replace('.', '').replace(',', '').replace(':', '').replace('!', '').replace('?', '').replace(' ', '-')
-                header_url = f'```url\n{page_url}#{header_text}\n```\n'
-                last_index = len(new_lines) - 1
-                new_lines.insert(last_index, header_url)
+            next_line_num += 3
+            continue
 
-                next_line_num = line_num + 1
+        new_lines.append(line)
 
-                while next_line_num < num_lines and lines[next_line_num].strip() == '':
-                    next_line_num += 1
+        header_match = header_pattern.match(line)
+        if header_match:
+            header_url = get_header_url(header_match, page_name)
+            new_lines.insert(len(new_lines) - 1, header_url)
 
-                if next_line_num < num_lines and '```url' in lines[next_line_num]:
-                    next_line_num += 1
-                    while next_line_num < num_lines and '```' not in lines[next_line_num]:
-                        next_line_num += 1
-                    line_num = next_line_num
+        next_line_num += 1
 
-            line_num += 1
-
-    with open(md_path, 'w', encoding='utf-8') as file:
-        file.writelines(new_lines)
+    return new_lines
 
 
 def main():
@@ -161,10 +140,12 @@ def main():
 
     md_paths = get_md_paths(args.path)
     for md_path in md_paths:
-        delete_patterns(md_path)
+        remove_patterns(md_path)
         page_name = get_page_name(md_path)
         lines = get_lines(md_path, page_name)
-        process_md(lines, md_path, page_name)
+        new_lines = renew_links(lines, md_path, page_name)
+        with open(md_path, 'w', encoding='utf-8') as file:
+            file.writelines(new_lines)
 
 
 if __name__ == '__main__':

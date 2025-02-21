@@ -91,11 +91,14 @@ def get_lines(md_path, page_name):
 
 
 def get_header_url(header_match, page_name):
-    symbols_to_remove = '.,:!?\'"[]()|'
-    page_url = f'{WIKI_BASE_URLBASE_URL}{page_name}'
-    header_text = header_match.group(2).lower().replace(' ', '-')
+    header_text = header_match.group(2)
+    header_text = header_text.lower().replace(' ', '-')
+    header_text = re.sub(r'\[\[([^|\]]+)\|[^\]]+\]\]', r'\1', header_text)
+    symbols_to_remove = '.,:!?\'"()'
     for symbol in symbols_to_remove:
         header_text = header_text.replace(symbol, '')
+
+    page_url = f'{WIKI_BASE_URLBASE_URL}{page_name}'
     header_url = f'```url\n{page_url}#{header_text}\n```\n'
     return header_url
 

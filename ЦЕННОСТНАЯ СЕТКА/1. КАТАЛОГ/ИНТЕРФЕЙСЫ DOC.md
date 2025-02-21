@@ -1,8 +1,8 @@
-#DOC
+#ИНТЕРФЕЙСЫ-DOC
 
 ***
 ```url
-github.com/jmuriki/WorthGrid/wiki/DOC#интерфейсы-документации
+github.com/jmuriki/WorthGrid/wiki/ИНТЕРФЕЙСЫ-DOC#интерфейсы-документации
 ```
 # Интерфейсы Документации
 
@@ -16,7 +16,7 @@ github.com/jmuriki/WorthGrid/wiki/DOC#интерфейсы-документац�
 
 ***
 ```url
-github.com/jmuriki/WorthGrid/wiki/DOC#обратная-связь
+github.com/jmuriki/WorthGrid/wiki/ИНТЕРФЕЙСЫ-DOC#обратная-связь
 ```
 # Обратная связь
 Если не удалось найти ничего подходящего или есть идея по улучшению, [пиши сюда](https://github.com/jmuriki/WorthGrid/wiki/Контакты).

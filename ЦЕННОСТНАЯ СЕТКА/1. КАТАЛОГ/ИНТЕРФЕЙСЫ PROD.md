@@ -1,8 +1,8 @@
-#PROD
+#ИНТЕРФЕЙСЫ-PROD
 
 ***
 ```url
-github.com/jmuriki/WorthGrid/wiki/PROD#интерфейсы-программных-продуктов
+github.com/jmuriki/WorthGrid/wiki/ИНТЕРФЕЙСЫ-PROD#интерфейсы-программных-продуктов
 ```
 # Интерфейсы Программных Продуктов
 
@@ -17,7 +17,7 @@ github.com/jmuriki/WorthGrid/wiki/PROD#интерфейсы-программны
 
 ***
 ```url
-github.com/jmuriki/WorthGrid/wiki/PROD#обратная-связь
+github.com/jmuriki/WorthGrid/wiki/ИНТЕРФЕЙСЫ-PROD#обратная-связь
 ```
 # Обратная связь
 Если не удалось найти ничего подходящего или есть идея по улучшению, [пиши сюда](https://github.com/jmuriki/WorthGrid/wiki/Контакты).

@@ -1,8 +1,8 @@
-#DEV
+#ИНТЕРФЕЙСЫ-DEV
 
 ***
 ```url
-github.com/jmuriki/WorthGrid/wiki/DEV#интерфейсы-разработки
+github.com/jmuriki/WorthGrid/wiki/ИНТЕРФЕЙСЫ-DEV#интерфейсы-разработки
 ```
 # Интерфейсы Разработки
 
@@ -18,7 +18,7 @@ github.com/jmuriki/WorthGrid/wiki/DEV#интерфейсы-разработки
 
 ***
 ```url
-github.com/jmuriki/WorthGrid/wiki/DEV#обратная-связь
+github.com/jmuriki/WorthGrid/wiki/ИНТЕРФЕЙСЫ-DEV#обратная-связь
 ```
 # Обратная связь
 Если не удалось найти ничего подходящего или есть идея по улучшению, [пиши сюда](https://github.com/jmuriki/WorthGrid/wiki/Контакты).

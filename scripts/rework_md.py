@@ -91,7 +91,7 @@ def get_lines(md_path, page_name):
 
 
 def get_header_url(header_match, page_name):
-    symbols_to_remove = '.,:!?\'"'
+    symbols_to_remove = '.,:!?\'"[]()|'
     page_url = f'{WIKI_BASE_URLBASE_URL}{page_name}'
     header_text = header_match.group(2).lower().replace(' ', '-')
     for symbol in symbols_to_remove:
@@ -152,10 +152,11 @@ def main():
         remove_patterns(md_path)
         page_name = get_page_name(md_path)
         lines = get_lines(md_path, page_name)
-        # lines = renew_check_boxes(lines)
-        lines = renew_links(lines, md_path, page_name)
-        with open(md_path, 'w', encoding='utf-8') as file:
-            file.writelines(lines)
+        if lines:
+            # lines = renew_check_boxes(lines)
+            lines = renew_links(lines, md_path, page_name)
+            with open(md_path, 'w', encoding='utf-8') as file:
+                file.writelines(lines)
 
 
 if __name__ == '__main__':

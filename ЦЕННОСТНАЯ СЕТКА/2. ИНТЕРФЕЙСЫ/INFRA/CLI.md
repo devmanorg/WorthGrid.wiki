@@ -324,7 +324,7 @@ github.com/jmuriki/WorthGrid/wiki/CLI#справка
 
 ***
 ```url
-github.com/jmuriki/WorthGrid/wiki/CLI#команда-вывода-статуса-завершения-(exit-status)-в-консоль
+github.com/jmuriki/WorthGrid/wiki/CLI#команда-вывода-статуса-завершения-exit-status-в-консоль
 ```
 ### Команда вывода статуса завершения (exit status) в консоль
 

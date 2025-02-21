@@ -1,8 +1,8 @@
-#INFRA
+#ИНТЕРФЕЙСЫ-INFRA
 
 ***
 ```url
-github.com/jmuriki/WorthGrid/wiki/INFRA#интерфейсы-it-инфраструктуры
+github.com/jmuriki/WorthGrid/wiki/ИНТЕРФЕЙСЫ-INFRA#интерфейсы-it-инфраструктуры
 ```
 # Интерфейсы IT Инфраструктуры
 
@@ -18,7 +18,7 @@ github.com/jmuriki/WorthGrid/wiki/INFRA#интерфейсы-it-инфрастр
 
 ***
 ```url
-github.com/jmuriki/WorthGrid/wiki/INFRA#обратная-связь
+github.com/jmuriki/WorthGrid/wiki/ИНТЕРФЕЙСЫ-INFRA#обратная-связь
 ```
 # Обратная связь
 Если не удалось найти ничего подходящего или есть идея по улучшению, [пиши сюда](https://github.com/jmuriki/WorthGrid/wiki/Контакты).

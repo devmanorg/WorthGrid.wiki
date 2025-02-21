@@ -100,6 +100,15 @@ def get_header_url(header_match, page_name):
     return header_url
 
 
+def renew_check_boxes(lines):
+    new_lines = []
+    for line in lines:
+        if 'Анти-паттерн' in line:
+            pass
+        new_lines.append(line)
+    return new_lines
+
+
 def renew_links(lines, md_path, page_name):
     new_lines = []
 
@@ -143,9 +152,10 @@ def main():
         remove_patterns(md_path)
         page_name = get_page_name(md_path)
         lines = get_lines(md_path, page_name)
-        new_lines = renew_links(lines, md_path, page_name)
+        # lines = renew_check_boxes(lines)
+        lines = renew_links(lines, md_path, page_name)
         with open(md_path, 'w', encoding='utf-8') as file:
-            file.writelines(new_lines)
+            file.writelines(lines)
 
 
 if __name__ == '__main__':

@@ -1,13 +1,9 @@
 #!/usr/bin/env python3
 
 import os
-import re
-import sys
-import time
 import argparse
 import subprocess
 
-from pprint import pprint
 from datetime import datetime
 
 
@@ -193,14 +189,14 @@ def refine_report_lines(report_lines):
     if report_lines:
         for index, line in enumerate(report_lines):
             if INTERFACE in line:
-                report_lines[index] = f"{line}"#.replace('- [x] ', '')
+                report_lines[index] = f"{line}"  # .replace('- [x] ', '')
             elif USER in line:
-                report_lines[index] = f"    {line}"#.replace('- [x] ', '')
+                report_lines[index] = f"    {line}"  # .replace('- [x] ', '')
             elif FUNCTION in line:
-                report_lines[index] = f"        {line}"#.replace('- [x] ', '')
+                report_lines[index] = f"        {line}"  # .replace('- [x] ', '')
             elif CASE in line:
-                report_lines[index] = f"            {line}"#.replace('- [x] ', '')
-            elif not INTERFACE in line and '- [x]' in line:
+                report_lines[index] = f"            {line}"  # .replace('- [x] ', '')
+            elif '- [x]' in line:
                 report_lines[index] = f"                {line}"
     return report_lines
 
@@ -276,6 +272,7 @@ def main():
     if is_update and 'доступна' in check_updates_msg:
         update_msg = get_repo_updates()
         print(update_msg)
+
 
 if __name__ == '__main__':
     main()

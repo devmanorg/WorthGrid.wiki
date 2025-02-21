@@ -40,7 +40,7 @@ def add_interfaces_templates(path):
         file.writelines(lines)
 
 
-def remove_patterns(md_path):
+def remove_text_by_patterns(md_path):
     with open(md_path, "r", encoding="utf-8") as file:
         content = file.read()
 
@@ -152,7 +152,7 @@ def main():
 
     md_paths = get_md_paths(args.path)
     for md_path in md_paths:
-        remove_patterns(md_path)
+        remove_text_by_patterns(md_path)
         page_name = get_page_name(md_path)
         lines = get_lines(md_path, page_name)
         if lines:

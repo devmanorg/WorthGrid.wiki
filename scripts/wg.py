@@ -25,9 +25,9 @@ def create_parser():
     parser = argparse.ArgumentParser(description='Скрипт для обновления репозитория Ценностной Сетки (WorthGrid) и создания отчётов.')
     parser.add_argument('-c', '--clear', action='store_true', help='Обнулить чек-боксы.')
     parser.add_argument('-d', '--detailed', action='store_true', help='Детализированный отчёт.')
-    parser.add_argument('-e', '--erase', action='store_true', help='Стереть изменения.')
-    parser.add_argument('-n', '--name', type=str, default='ЦС_отчёт', help='Задать название отчёта.')
-    parser.add_argument('-p', '--preview', action='store_true', help='Только превью отчёта.')
+    parser.add_argument('-e', '--erase', action='store_true', help='Стереть любые изменения, включая незапушенные коммиты.')
+    parser.add_argument('-n', '--name', type=str, default='ЦС_отчёт', help='Задать альтернативное название отчёта.')
+    parser.add_argument('-p', '--preview', action='store_true', help='Вывести превью отчёта в консоль.')
     parser.add_argument('-u', '--update', action='store_true', help='Обновить репозиторий ЦС.')
     return parser
 

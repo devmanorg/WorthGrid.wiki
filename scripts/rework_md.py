@@ -3,7 +3,7 @@ import re
 import argparse
 
 
-BASE_WIKI_URL = 'github.com/jmuriki/WorthGrid/wiki/'
+WIKI_BASE_URLBASE_URL = 'github.com/jmuriki/WorthGrid/wiki/'
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 WORTH_GRID_PATH = os.path.join(BASE_DIR, '..', 'ЦЕННОСТНАЯ СЕТКА')
 INTERFACES_PATHS = ('DEV', 'DOC', 'INFRA', 'PROD')
@@ -92,7 +92,7 @@ def get_lines(md_path, page_name):
 
 def get_header_url(header_match, page_name):
     symbols_to_remove = '.,:!?\'"'
-    page_url = f'{BASE_WIKI_URL}{page_name}'
+    page_url = f'{WIKI_BASE_URLBASE_URL}{page_name}'
     header_text = header_match.group(2).lower().replace(' ', '-')
     for symbol in symbols_to_remove:
         header_text = header_text.replace(symbol, '')

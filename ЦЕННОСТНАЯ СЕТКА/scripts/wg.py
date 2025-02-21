@@ -9,10 +9,10 @@ from datetime import datetime
 
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 
-INTERFACE = 'Вид интерфейса'
-USER = 'Тип пользователя'
-FUNCTION = 'Ключевая функция'
-CASE = 'Типичная история'
+INTERFACE = 'Вид Интерфейса'
+USER = 'Тип Пользователя'
+FUNCTION = 'Ключевая Функция'
+CASE = 'Типичная История'
 ANTI_PATTERN = 'Анти-паттерн'
 ELEMENTS = [INTERFACE, USER, FUNCTION, CASE, ANTI_PATTERN]
 

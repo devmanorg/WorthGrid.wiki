@@ -51,20 +51,7 @@ github.com/jmuriki/WorthGrid/wiki/SOURCE-CODE-PY#анти-паттерны
 # [[АНТИ-ПАТТЕРНЫ]]
 
 ***
-
-
-***
-```url
-github.com/jmuriki/WorthGrid/wiki/SOURCE-CODE-PY#избыточный-try-except
-```
-### Избыточный try-except
 - [ ] Анти-паттерн: [[Избыточный try-except]]
-
-***
-```url
-github.com/jmuriki/WorthGrid/wiki/SOURCE-CODE-PY#магическое-число
-```
-### Магическое число
 - [ ] Анти-паттерн: [[Магическое число]]
 
 ***

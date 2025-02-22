@@ -1,12 +1,12 @@
 ***
 ```url
-github.com/jmuriki/WorthGrid/wiki/АЛГОРИТМ#как-пользоваться-скриптом-wgpy
+github.com/jmuriki/WorthGrid/wiki/Скрипт-WorthGrid#как-пользоваться-скриптом-wgpy
 ```
 # Как пользоваться скриптом wg.py?
 _Описанные ниже опции можно свободно комбинировать между собой._
 ***
 ```url
-github.com/jmuriki/WorthGrid/wiki/АЛГОРИТМ#создание-отчёта
+github.com/jmuriki/WorthGrid/wiki/Скрипт-WorthGrid#создание-отчёта
 ```
 ## Создание отчёта
 
@@ -19,7 +19,7 @@ python3 wg.py -h
 
 ***
 ```url
-github.com/jmuriki/WorthGrid/wiki/АЛГОРИТМ#детализированный-отчёт
+github.com/jmuriki/WorthGrid/wiki/Скрипт-WorthGrid#детализированный-отчёт
 ```
 ## Детализированный отчёт
 
@@ -32,7 +32,7 @@ python3 wg.py -d
 
 ***
 ```url
-github.com/jmuriki/WorthGrid/wiki/АЛГОРИТМ#превью-отчёта
+github.com/jmuriki/WorthGrid/wiki/Скрипт-WorthGrid#превью-отчёта
 ```
 ## Превью отчёта
 
@@ -45,7 +45,7 @@ python3 wg.py -p
 
 ***
 ```url
-github.com/jmuriki/WorthGrid/wiki/АЛГОРИТМ#-наименование-отчёта
+github.com/jmuriki/WorthGrid/wiki/Скрипт-WorthGrid#-наименование-отчёта
 ```
 ##  Наименование отчёта
 
@@ -58,7 +58,7 @@ python3 wg.py -n <кастомизированное название>
 
 ***
 ```url
-github.com/jmuriki/WorthGrid/wiki/АЛГОРИТМ#cброс-чек-боксов
+github.com/jmuriki/WorthGrid/wiki/Скрипт-WorthGrid#cброс-чек-боксов
 ```
 ## Cброс чек-боксов
 
@@ -71,7 +71,7 @@ python3 wg.py -c
 
 ***
 ```url
-github.com/jmuriki/WorthGrid/wiki/АЛГОРИТМ#cброс-любых-изменений
+github.com/jmuriki/WorthGrid/wiki/Скрипт-WorthGrid#cброс-любых-изменений
 ```
 ## Cброс любых изменений
 
@@ -84,7 +84,7 @@ python3 wg.py -e
 
 ***
 ```url
-github.com/jmuriki/WorthGrid/wiki/АЛГОРИТМ#обновление-цс
+github.com/jmuriki/WorthGrid/wiki/Скрипт-WorthGrid#обновление-цс
 ```
 ## Обновление ЦС
 
@@ -97,7 +97,7 @@ python3 wg.py -up
 
 ***
 ```url
-github.com/jmuriki/WorthGrid/wiki/АЛГОРИТМ#контакты
+github.com/jmuriki/WorthGrid/wiki/Скрипт-WorthGrid#контакты
 ```
 # [[Контакты]]
 Вопросы и предложения можно направлять [сюда](https://github.com/jmuriki/WorthGrid/wiki/Контакты).

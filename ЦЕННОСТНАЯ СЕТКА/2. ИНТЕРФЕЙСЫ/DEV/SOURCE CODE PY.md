@@ -46,7 +46,7 @@ github.com/jmuriki/WorthGrid/wiki/SOURCE-CODE-PY#без-спотыкания-и-
 
 ***
 ```url
-github.com/jmuriki/WorthGrid/wiki/SOURCE-CODE-PY#[[анти-паттерны]]
+github.com/jmuriki/WorthGrid/wiki/SOURCE-CODE-PY#анти-паттерны
 ```
 # [[АНТИ-ПАТТЕРНЫ]]
 
@@ -75,7 +75,7 @@ github.com/jmuriki/WorthGrid/wiki/SOURCE-CODE-PY#справка
 
 ***
 ```url
-github.com/jmuriki/WorthGrid/wiki/SOURCE-CODE-PY#обратная-связь
+github.com/jmuriki/WorthGrid/wiki/SOURCE-CODE-PY#контакты
 ```
 ### [[Контакты]]
 Если не удалось найти ничего подходящего или есть идея по улучшению, [пиши сюда](https://github.com/jmuriki/WorthGrid/wiki/Контакты).

@@ -10,7 +10,7 @@ SCRIPTS_DIR = os.path.abspath(os.path.dirname(__file__))
 WORTH_GRID_PATH = os.path.join(SCRIPTS_DIR, '..')
 ANTI_PATTERNS_FILENAME = 'АНТИ-ПАТТЕРНЫ'
 ANTI_PATTERNS_FOLDER_NAME = f'3. {ANTI_PATTERNS_FILENAME}'
-SYMBOLS_TO_REMOVE_FROM_LINK = "\"!#$%&'()*+,./:;<=>?@\\^_`{}~"
+SYMBOLS_TO_REMOVE_FROM_LINK = "\"!#$%&'()*+,./:;<=>?@\\^_`{}[]~"
 
 
 def create_parser():

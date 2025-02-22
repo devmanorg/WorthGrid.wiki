@@ -14,7 +14,7 @@ github.com/jmuriki/WorthGrid/wiki/CLI#конечный-пользователь-
 
 ***
 ```url
-github.com/jmuriki/WorthGrid/wiki/CLI#чего-хочет-пользователь
+github.com/jmuriki/WorthGrid/wiki/CLI#чего-хочет-конечный-пользователь-программного-продукта
 ```
 ## Чего хочет конечный пользователь программного продукта?
 

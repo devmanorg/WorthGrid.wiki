@@ -55,8 +55,7 @@ def calculate(num1, num2):
     if isinstance(num1, (int, float)) and isinstance(num2, (int, float)):
         result = num1 + num2
         return result
-    else:
-        logging.warning('Ошибка: аргументы должны быть числами.')
+    logging.warning('Ошибка: аргументы должны быть числами.')
 
 
 print(calculate(1, '2'))

@@ -77,5 +77,5 @@ github.com/jmuriki/WorthGrid/wiki/SOURCE-CODE-PY#справка
 ```url
 github.com/jmuriki/WorthGrid/wiki/SOURCE-CODE-PY#обратная-связь
 ```
-### [[Контакты|Обратная связь]]
+### [[Контакты]]
 Если не удалось найти ничего подходящего или есть идея по улучшению, [пиши сюда](https://github.com/jmuriki/WorthGrid/wiki/Контакты).

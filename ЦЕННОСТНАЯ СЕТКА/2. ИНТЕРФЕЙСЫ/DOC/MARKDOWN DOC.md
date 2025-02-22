@@ -3,14 +3,14 @@
 github.com/jmuriki/WorthGrid/wiki/MARKDOWN-DOC#интерфейс-
 ```
 # Интерфейс :
-- [ ] Вид интерфейса: 
+- [ ] Вид Интерфейса: 
 
 ***
 ```url
 github.com/jmuriki/WorthGrid/wiki/MARKDOWN-DOC#чего-хочет-пользователь
 ```
 # Чего хочет Пользователь?
-- [ ] Тип пользователя: 
+- [ ] Тип Пользователя: 
 
 ***
 ```url

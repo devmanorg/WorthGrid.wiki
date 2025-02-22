@@ -3,14 +3,14 @@
 github.com/jmuriki/WorthGrid/wiki/WEB-Django-Admin#интерфейс-
 ```
 # Интерфейс :
-- [ ] Вид интерфейса: 
+- [ ] Вид Интерфейса: 
 
 ***
 ```url
 github.com/jmuriki/WorthGrid/wiki/WEB-Django-Admin#чего-хочет-пользователь
 ```
 # Чего хочет Пользователь?
-- [ ] Тип пользователя: 
+- [ ] Тип Пользователя: 
 
 ***
 ```url

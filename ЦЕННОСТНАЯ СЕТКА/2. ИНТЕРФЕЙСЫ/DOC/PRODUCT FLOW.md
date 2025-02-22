@@ -3,14 +3,14 @@
 github.com/jmuriki/WorthGrid/wiki/PRODUCT-FLOW#интерфейс-
 ```
 # Интерфейс :
-- [ ] Вид интерфейса: 
+- [ ] Вид Интерфейса: 
 
 ***
 ```url
 github.com/jmuriki/WorthGrid/wiki/PRODUCT-FLOW#чего-хочет-пользователь
 ```
 # Чего хочет Пользователь?
-- [ ] Тип пользователя: 
+- [ ] Тип Пользователя: 
 
 ***
 ```url

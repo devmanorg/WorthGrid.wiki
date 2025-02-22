@@ -3,14 +3,14 @@
 github.com/jmuriki/WorthGrid/wiki/SOURCE-CODE#интерфейс-
 ```
 # Интерфейс :
-- [ ] Вид интерфейса: 
+- [ ] Вид Интерфейса: 
 
 ***
 ```url
 github.com/jmuriki/WorthGrid/wiki/SOURCE-CODE#чего-хочет-пользователь
 ```
 # Чего хочет Пользователь?
-- [ ] Тип пользователя: 
+- [ ] Тип Пользователя: 
 
 ***
 ```url

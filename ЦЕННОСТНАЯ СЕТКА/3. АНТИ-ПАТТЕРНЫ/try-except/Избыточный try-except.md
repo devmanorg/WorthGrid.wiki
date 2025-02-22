@@ -1,10 +1,16 @@
 ***
+```url
+github.com/jmuriki/WorthGrid/wiki/Избыточный-try-except#избыточный-try-except
+```
 # Избыточный try-except
 - [ ] Анти-паттерн: Избыточный try-except
 
 Использовать try-except и исключения следует в тех случаях, когда нет более простых или встроенных способов справиться с возможной ошибкой.
 
 ***
+```url
+github.com/jmuriki/WorthGrid/wiki/Избыточный-try-except#try-except-вместо-метода-get
+```
 ### `try-except вместо метода .get()`
 - [ ] Пример: `try-except вместо метода .get()`
 
@@ -23,6 +29,9 @@ value = my_dict.get('key')
 ```
 
 ***
+```url
+github.com/jmuriki/WorthGrid/wiki/Избыточный-try-except#try-except-вместо-метода-isinstance
+```
 ### `try-except вместо метода .isinstance()`
 - [ ] Пример: `try-except вместо метода .isinstance()`
 

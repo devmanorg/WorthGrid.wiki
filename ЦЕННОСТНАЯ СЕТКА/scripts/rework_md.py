@@ -71,7 +71,7 @@ def remove_tags(lines):
     return lines
 
 
-def fix_lines(lines):
+def fix_labels(lines):
     fixed_lines = []
     wrong_correct_labels = {
         'Вид интерфейса': 'Вид Интерфейса',
@@ -81,9 +81,9 @@ def fix_lines(lines):
     }
     for line in lines:
         for wrong_label, correct_label in wrong_correct_labels.items():
-            fixed_line = line.replace(wrong_label, correct_label)
-        print(fixed_line)
-        fixed_lines.append(fixed_line)
+            if wrong_label in line:
+                line = line.replace(wrong_label, correct_label)
+        fixed_lines.append(line)
     return fixed_lines
 
 
@@ -148,7 +148,7 @@ def main():
         if base_lines:
             page_name = get_page_name(md_path)
             lines = remove_tags(base_lines)
-            lines = fix_lines(lines)
+            lines = fix_labels(lines)
             # lines = renew_check_boxes(lines)
             lines = renew_links(lines, md_path, page_name)
 

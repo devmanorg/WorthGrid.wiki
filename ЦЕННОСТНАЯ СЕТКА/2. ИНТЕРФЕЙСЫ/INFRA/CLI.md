@@ -340,9 +340,7 @@ echo %ERRORLEVEL%
 
 ***
 ```url
-github.com/jmuriki/WorthGrid/wiki/CLI#обратная-связь
+github.com/jmuriki/WorthGrid/wiki/CLI#контакты
 ```
-### Обратная связь
+### [[Контакты]]
 Если не удалось найти ничего подходящего или есть идея по улучшению, [пиши сюда](https://github.com/jmuriki/WorthGrid/wiki/Контакты).
-
-***

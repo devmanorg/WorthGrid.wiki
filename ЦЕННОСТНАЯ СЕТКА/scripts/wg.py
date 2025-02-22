@@ -9,12 +9,12 @@ from datetime import datetime
 
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 
-INTERFACE = 'Вид Интерфейса'
-USER = 'Тип Пользователя'
-FUNCTION = 'Ключевая Функция'
-CASE = 'Типичная История'
-ANTI_PATTERN = 'Анти-паттерн'
-ELEMENTS = [INTERFACE, USER, FUNCTION, CASE, ANTI_PATTERN]
+INTERFACE_LABEL = 'Вид Интерфейса'
+USER_LABEL = 'Тип Пользователя'
+FUNCTION_LABEL = 'Ключевая Функция'
+CASE_LABEL = 'Типичная История'
+ANTI_PATTERN_LABEL = 'Анти-паттерн'
+LABELS = [INTERFACE_LABEL, USER_LABEL, FUNCTION_LABEL, CASE_LABEL, ANTI_PATTERN_LABEL]
 
 
 def create_parser():
@@ -110,22 +110,22 @@ def get_report_lines(md_filepaths, is_detailed):
 
         for index, line in enumerate(lines):
 
-            if CASE in line:
+            if CASE_LABEL in line:
                 case_line = line
                 case_line_index = index
-            elif FUNCTION in line:
+            elif FUNCTION_LABEL in line:
                 case_line = ''
                 case_line_index = None
                 function_line = line
                 function_line_index = index
-            elif USER in line:
+            elif USER_LABEL in line:
                 case_line = ''
                 case_line_index = None
                 function_line = ''
                 function_line_index = None
                 user_line = line
                 user_line_index = index
-            elif INTERFACE in line:
+            elif INTERFACE_LABEL in line:
                 case_line = ''
                 case_line_index = None
                 function_line = ''
@@ -167,7 +167,7 @@ def get_report_lines(md_filepaths, is_detailed):
 
                 if is_detailed:
                     marked_lines.append(f'{line.strip()}')
-                elif any(keyword in line for keyword in ELEMENTS):
+                elif any(keyword in line for keyword in LABELS):
                     marked_lines.append(f'{line.strip()}')
 
             new_lines.append(line)
@@ -188,13 +188,13 @@ def get_report_lines(md_filepaths, is_detailed):
 def refine_report_lines(report_lines):
     if report_lines:
         for index, line in enumerate(report_lines):
-            if INTERFACE in line:
+            if INTERFACE_LABEL in line:
                 report_lines[index] = f"{line}"  # .replace('- [x] ', '')
-            elif USER in line:
+            elif USER_LABEL in line:
                 report_lines[index] = f"    {line}"  # .replace('- [x] ', '')
-            elif FUNCTION in line:
+            elif FUNCTION_LABEL in line:
                 report_lines[index] = f"        {line}"  # .replace('- [x] ', '')
-            elif CASE in line:
+            elif CASE_LABEL in line:
                 report_lines[index] = f"            {line}"  # .replace('- [x] ', '')
             elif '- [x]' in line:
                 report_lines[index] = f"                {line}"

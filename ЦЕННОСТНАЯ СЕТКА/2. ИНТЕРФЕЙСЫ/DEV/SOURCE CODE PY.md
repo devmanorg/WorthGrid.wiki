@@ -51,6 +51,9 @@ github.com/jmuriki/WorthGrid/wiki/SOURCE-CODE-PY#[[анти-паттерны]]
 # [[АНТИ-ПАТТЕРНЫ]]
 
 ***
+
+
+***
 ```url
 github.com/jmuriki/WorthGrid/wiki/SOURCE-CODE-PY#избыточный-try-except
 ```
@@ -74,5 +77,5 @@ github.com/jmuriki/WorthGrid/wiki/SOURCE-CODE-PY#справка
 ```url
 github.com/jmuriki/WorthGrid/wiki/SOURCE-CODE-PY#обратная-связь
 ```
-### Обратная связь
+### [[Контакты|Обратная связь]]
 Если не удалось найти ничего подходящего или есть идея по улучшению, [пиши сюда](https://github.com/jmuriki/WorthGrid/wiki/Контакты).

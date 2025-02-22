@@ -1,5 +1,3 @@
-#SOURCE-CODE-PY
-
 ***
 ```url
 github.com/jmuriki/WorthGrid/wiki/SOURCE-CODE-PY#интерфейс-исходный-код-python
@@ -48,9 +46,9 @@ github.com/jmuriki/WorthGrid/wiki/SOURCE-CODE-PY#без-спотыкания-и-
 
 ***
 ```url
-github.com/jmuriki/WorthGrid/wiki/SOURCE-CODE-PY#анти-паттерны
+github.com/jmuriki/WorthGrid/wiki/SOURCE-CODE-PY#[[анти-паттерны]]
 ```
-# АНТИ-ПАТТЕРНЫ
+# [[АНТИ-ПАТТЕРНЫ]]
 
 ***
 ```url

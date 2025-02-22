@@ -1,5 +1,3 @@
-#WEB-API
-
 ***
 ```url
 github.com/jmuriki/WorthGrid/wiki/WEB-API#интерфейс-

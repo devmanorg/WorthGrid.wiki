@@ -1,5 +1,3 @@
-#CHAT-BOT-Telegram
-
 ***
 ```url
 github.com/jmuriki/WorthGrid/wiki/CHAT-BOT-Telegram#интерфейс-

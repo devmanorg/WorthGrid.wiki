@@ -8,6 +8,8 @@ import argparse
 WIKI_BASE_URL = 'github.com/jmuriki/WorthGrid/wiki/'
 SCRIPTS_DIR = os.path.abspath(os.path.dirname(__file__))
 WORTH_GRID_PATH = os.path.join(SCRIPTS_DIR, '..')
+ANTI_PATTERNS_FILENAME = 'АНТИ-ПАТТЕРНЫ'
+ANTI_PATTERNS_FOLDER_NAME = f'3. {ANTI_PATTERNS_FILENAME}'
 SYMBOLS_TO_REMOVE_FROM_LINK = "\"!#$%&'()*+,./:;<=>?@\\^_`{}~"
 
 
@@ -29,24 +31,24 @@ def get_md_paths(directory, limits=None):
     return md_paths
 
 
-def remove_text_by_patterns(md_path):
+def rework_md_by_patterns(md_path):
     with open(md_path, "r", encoding="utf-8") as file:
         content = file.read()
 
     new_content = content
-
-    # Удаление всего до Coming soon... включительно
-    pattern = re.compile(r'# \*\*Coming soon\.\.\.\*\*', re.IGNORECASE)
-    match = pattern.search(content)
-    if match:
-        new_content = content[match.end():].lstrip()
-        content = new_content
 
     # Удаление пустой строки между *** и ```
     pattern = re.compile(r'(?<=^\*{3}\n)[ \t]*\n(?=^```)', re.MULTILINE)
     match = pattern.search(content)
     if match:
         new_content = pattern.sub('', content)
+
+    # # Удаление всего до Coming soon... включительно
+    # pattern = re.compile(r'# \*\*Coming soon\.\.\.\*\*', re.IGNORECASE)
+    # match = pattern.search(content)
+    # if match:
+    #     new_content = content[match.end():].lstrip()
+    #     content = new_content
 
     with open(md_path, "w", encoding="utf-8") as file:
         file.write(new_content)
@@ -60,16 +62,29 @@ def get_page_name(md_path):
     return page_name
 
 
-def renew_filename_tag(base_lines, page_name):
-    tag_line = f'#{page_name}\n'
-    if base_lines[0].strip() == tag_line.strip():
-        return base_lines
-
+def remove_tags(lines):
     pattern = re.compile(r'\*\*\*')
-    for index, line in enumerate(base_lines):
+    for index, line in enumerate(lines):
         match = pattern.search(line)
         if match:
-            return [tag_line, '\n'] + base_lines[index:]
+            return lines[index:]
+    return lines
+
+
+def fix_lines(lines):
+    fixed_lines = []
+    wrong_correct_labels = {
+        'Вид интерфейса': 'Вид Интерфейса',
+        'Тип пользователя': 'Тип Пользователя',
+        'Ключевая функция': 'Ключевая Функция',
+        'Типичная история': 'Типичная История',
+    }
+    for line in lines:
+        for wrong_label, correct_label in wrong_correct_labels.items():
+            fixed_line = line.replace(wrong_label, correct_label)
+        print(fixed_line)
+        fixed_lines.append(fixed_line)
+    return fixed_lines
 
 
 def get_header_url(header_match, page_name):
@@ -125,16 +140,18 @@ def main():
 
     md_paths = get_md_paths(args.path)
     for md_path in md_paths:
-        remove_text_by_patterns(md_path)
-        page_name = get_page_name(md_path)
+        rework_md_by_patterns(md_path)
 
         with open(md_path, 'r', encoding='utf-8') as file:
             base_lines = file.readlines()
 
         if base_lines:
-            lines = renew_filename_tag(base_lines, page_name)
+            page_name = get_page_name(md_path)
+            lines = remove_tags(base_lines)
+            lines = fix_lines(lines)
             # lines = renew_check_boxes(lines)
             lines = renew_links(lines, md_path, page_name)
+
             with open(md_path, 'w', encoding='utf-8') as file:
                 file.writelines(lines)
 

@@ -1,5 +1,3 @@
-#TREE
-
 ***
 ```url
 github.com/jmuriki/WorthGrid/wiki/TREE#интерфейс-

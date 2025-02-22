@@ -1,5 +1,3 @@
-#PRODUCT-FLOW
-
 ***
 ```url
 github.com/jmuriki/WorthGrid/wiki/PRODUCT-FLOW#интерфейс-

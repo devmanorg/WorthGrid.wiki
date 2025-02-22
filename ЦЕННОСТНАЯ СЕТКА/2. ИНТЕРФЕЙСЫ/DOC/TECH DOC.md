@@ -1,5 +1,3 @@
-#TECH-DOC
-
 ***
 ```url
 github.com/jmuriki/WorthGrid/wiki/TECH-DOC#интерфейс-

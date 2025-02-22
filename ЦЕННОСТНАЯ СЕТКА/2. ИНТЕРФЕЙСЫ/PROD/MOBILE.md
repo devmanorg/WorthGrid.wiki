@@ -1,5 +1,3 @@
-#MOBILE
-
 ***
 ```url
 github.com/jmuriki/WorthGrid/wiki/MOBILE#интерфейс-

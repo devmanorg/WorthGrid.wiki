@@ -1,5 +1,3 @@
-#REPO
-
 ***
 ```url
 github.com/jmuriki/WorthGrid/wiki/REPO#интерфейс-

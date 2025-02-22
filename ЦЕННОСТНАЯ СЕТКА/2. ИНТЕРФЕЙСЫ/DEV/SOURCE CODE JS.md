@@ -1,5 +1,3 @@
-#SOURCE-CODE-JS
-
 ***
 ```url
 github.com/jmuriki/WorthGrid/wiki/SOURCE-CODE-JS#интерфейс-

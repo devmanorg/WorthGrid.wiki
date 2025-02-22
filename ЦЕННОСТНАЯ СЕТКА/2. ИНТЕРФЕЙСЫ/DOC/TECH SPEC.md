@@ -1,5 +1,3 @@
-#TECH-SPEC
-
 ***
 ```url
 github.com/jmuriki/WorthGrid/wiki/TECH-SPEC#интерфейс-

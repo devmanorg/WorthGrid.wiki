@@ -1,5 +1,3 @@
-#ENV-CONF
-
 ***
 ```url
 github.com/jmuriki/WorthGrid/wiki/ENV-CONF#интерфейс-

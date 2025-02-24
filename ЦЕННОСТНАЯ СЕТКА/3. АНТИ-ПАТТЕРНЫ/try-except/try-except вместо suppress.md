@@ -28,7 +28,9 @@ from contextlib import suppress
 with suppress(UnimportantError):
     function()
 ```
+
 [[[[SOURCE CODE PY]]
+
 [[SOURCE CODE PY#Бегло проследить поток исполнения программы]]
 
 ***
@@ -52,7 +54,9 @@ from contextlib import suppress
 with suppress(UnimportantError):
     function()
 ```
+
 [[SOURCE CODE PY]]
+
 [[SOURCE CODE PY#Бегло проследить поток исполнения программы]]
 
 ***

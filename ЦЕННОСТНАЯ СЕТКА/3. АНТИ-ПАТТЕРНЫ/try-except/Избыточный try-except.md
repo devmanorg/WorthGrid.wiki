@@ -1,9 +1,9 @@
 ***
 ```url
-github.com/jmuriki/WorthGrid/wiki/Избыточный-try-except#избыточный-try-except
+github.com/jmuriki/WorthGrid/wiki/Избыточный-try-except#избыточное-использование-try-except
 ```
-# Избыточный try-except
-- [ ] Анти-паттерн: Избыточный try-except
+# Избыточное использование try-except
+- [ ] Анти-паттерн: Избыточное использование try-except
 
 _Использовать try-except и исключения следует в тех случаях, когда нет более простых или встроенных способов справиться с возможной ошибкой._
 
@@ -49,7 +49,9 @@ def get_capitals(country):
 
 print(get_capitals('Китай'))
 ```
+
 [[SOURCE CODE PY]]
+
 [[SOURCE CODE PY#Бегло проследить поток исполнения программы]]
 
 ***
@@ -84,7 +86,9 @@ def calculate(num1, num2):
 
 print(calculate(1, '2'))
 ```
+
 [[SOURCE CODE PY]]
+
 [[SOURCE CODE PY#Бегло проследить поток исполнения программы]]
 
 ***

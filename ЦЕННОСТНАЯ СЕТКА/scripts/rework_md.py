@@ -62,7 +62,7 @@ def get_page_name(md_path):
     return page_name
 
 
-def remove_tags(lines):
+def remove_above_pattern(lines):
     pattern = re.compile(r'\*\*\*')
     for index, line in enumerate(lines):
         match = pattern.search(line)
@@ -71,7 +71,7 @@ def remove_tags(lines):
     return lines
 
 
-def fix_labels(lines):
+def fix_wrong_labels(lines):
     fixed_lines = []
     wrong_correct_labels = {
         'Вид интерфейса': 'Вид Интерфейса',
@@ -100,7 +100,7 @@ def get_header_url(header_match, page_name):
 def renew_check_boxes(lines):
     new_lines = []
     for line in lines:
-        if 'Анти-паттерн' in line:
+        if '- [ ]' in line:
             pass
         new_lines.append(line)
     return new_lines
@@ -146,9 +146,10 @@ def main():
             base_lines = file.readlines()
 
         if base_lines:
+            lines = base_lines.copy()
             page_name = get_page_name(md_path)
-            lines = remove_tags(base_lines)
-            lines = fix_labels(lines)
+            # lines = remove_above_pattern(base_lines)
+            # lines = fix_wrong_labels(lines)
             # lines = renew_check_boxes(lines)
             lines = renew_links(lines, md_path, page_name)
 

@@ -16,7 +16,6 @@ github.com/jmuriki/WorthGrid/wiki/Избыточный-try-except#try-except-в�
 
 ```python
 """Плохо"""
-
 try:
     value = my_dict['key']
 except KeyError:
@@ -24,10 +23,32 @@ except KeyError:
 
 
 """Хорошо"""
-
 value = my_dict.get('key')
 ```
 
+```python
+capitals = {
+    'Россия': 'Москва',
+    'Англия': 'Лондон',
+}
+
+
+"""Плохо"""
+def get_capitals(country):
+    try:
+        capital = capitals[country]
+    except KeyError:
+        capital = None
+    finally:
+        return capital
+
+"""Хорошо"""
+def get_capitals(country):
+   return capitals.get(country)
+
+
+print(get_capitals('Китай'))
+```
 ***
 ```url
 github.com/jmuriki/WorthGrid/wiki/Избыточный-try-except#try-except-вместо-метода-isinstance

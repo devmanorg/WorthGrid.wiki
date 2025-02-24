@@ -6,15 +6,26 @@ github.com/jmuriki/WorthGrid/wiki/Скрипт-WorthGrid#как-пользова
 _Описанные ниже опции можно свободно комбинировать между собой._
 ***
 ```url
+github.com/jmuriki/WorthGrid/wiki/Скрипт-WorthGrid#справка-по-функциям-скрипта
+```
+## Справка по функциям скрипта
+
+`WorthGrid.wiki/scripts/`
+```sh
+./wg.py -h
+```
+
+***
+```url
 github.com/jmuriki/WorthGrid/wiki/Скрипт-WorthGrid#создание-отчёта
 ```
 ## Создание отчёта
 
-Создать отчёт об отмеченных `Интерфейсах`, `Функциях`, `Историях` и `Анти-паттернах` можно с помощью специального скрипта:
+Создать отчёт об отмеченных `Интерфейсах`, `Функциях`, `Историях` и `Анти-паттернах`:
 
 `WorthGrid.wiki/scripts/`
 ```sh
-python3 wg.py -h
+./wg.py
 ```
 
 ***
@@ -27,7 +38,7 @@ github.com/jmuriki/WorthGrid/wiki/Скрипт-WorthGrid#детализиров�
 
 `WorthGrid.wiki/scripts/`
 ```sh
-python3 wg.py -d
+./wg.py -d
 ```
 
 ***
@@ -36,24 +47,24 @@ github.com/jmuriki/WorthGrid/wiki/Скрипт-WorthGrid#превью-отчёт
 ```
 ## Превью отчёта
 
-Вывести в консоль превью отчёта можно с помощью скрипта с флагом `-p`:
+Вывести в консоль превью отчёта без формирования файла отчёта:
 
 `WorthGrid.wiki/scripts/`
 ```sh
-python3 wg.py -p
+./wg.py -p
 ```
 
 ***
 ```url
-github.com/jmuriki/WorthGrid/wiki/Скрипт-WorthGrid#-наименование-отчёта
+github.com/jmuriki/WorthGrid/wiki/Скрипт-WorthGrid#наименование-отчёта
 ```
-##  Наименование отчёта
+## Наименование отчёта
 
-Если хотите кастомизировать название отчёта на этапе создания, используйте скрипт с флагом `-n`:
+Кастомизировать название отчёта:
 
 `WorthGrid.wiki/scripts/`
 ```sh
-python3 wg.py -n <кастомизированное название>
+./wg.py -n <кастомизированное название>
 ```
 
 ***
@@ -62,11 +73,11 @@ github.com/jmuriki/WorthGrid/wiki/Скрипт-WorthGrid#cброс-чек-бок
 ```
 ## Cброс чек-боксов
 
-Сбросить отмеченные чек-боксы можно с помощью скрипта с флагом `-c`:
+Сбросить отмеченные чек-боксы:
 
 `WorthGrid.wiki/scripts/`
 ```sh
-python3 wg.py -c
+./wg.py -c
 ```
 
 ***
@@ -79,7 +90,7 @@ github.com/jmuriki/WorthGrid/wiki/Скрипт-WorthGrid#cброс-любых-и
 
 `WorthGrid.wiki/scripts/`
 ```sh
-python3 wg.py -e
+./wg.py -e
 ```
 
 ***
@@ -92,7 +103,7 @@ github.com/jmuriki/WorthGrid/wiki/Скрипт-WorthGrid#обновление-ц
 
 `WorthGrid.wiki/scripts/`
 ```sh
-python3 wg.py -up
+./wg.py -u
 ```
 
 ***

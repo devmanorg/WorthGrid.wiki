@@ -7,10 +7,14 @@ import argparse
 
 WIKI_BASE_URL = 'github.com/jmuriki/WorthGrid/wiki/'
 SCRIPTS_DIR = os.path.abspath(os.path.dirname(__file__))
-WORTH_GRID_PATH = os.path.join(SCRIPTS_DIR, '..')
+WORTH_GRID_PATH = os.path.join(SCRIPTS_DIR, '..', 'ЦЕННОСТНАЯ СЕТКА')
 ANTI_PATTERNS_FILENAME = 'АНТИ-ПАТТЕРНЫ'
 ANTI_PATTERNS_FOLDER_NAME = f'3. {ANTI_PATTERNS_FILENAME}'
 SYMBOLS_TO_REMOVE_FROM_LINK = "\"!#$%&'()*+,./:;<=>?@\\^_`{}[]~"
+
+SUCCESS_SIGN = '\u2705'
+WARNING_SIGN = '\U000026A0\U0000FE0F'
+CANCEL_SIGN = '\U0001F6AB'
 
 
 def create_parser():

@@ -16,6 +16,10 @@ CASE_LABEL = 'Типичная История'
 ANTI_PATTERN_LABEL = 'Анти-паттерн'
 LABELS = [INTERFACE_LABEL, USER_LABEL, FUNCTION_LABEL, CASE_LABEL, ANTI_PATTERN_LABEL]
 
+success_sign = '\u2705'
+warning_sign = '\U000026A0\U0000FE0F'
+cancel_sign = '\U0001F6AB'
+
 
 def create_parser():
     parser = argparse.ArgumentParser(description='Скрипт для обновления репозитория Ценностной Сетки (WorthGrid) и создания отчётов.')
@@ -36,7 +40,7 @@ def check_repo_updates(remote='origin', branch='master'):
         new_commits_cmd = ['git', 'rev-list', '--count', f'{branch}..{remote}/{branch}']
         new_commits = subprocess.check_output(new_commits_cmd).strip().decode('utf-8')
     except subprocess.CalledProcessError:
-        msg = 'Ошибка: Проверьте, что репозиторий корректен и Git установлен.'
+        msg = f'{cancel_sign} Ошибка: Проверьте, что репозиторий корректен и Git установлен.'
 
     try:
         commits_to_pull = int(new_commits)
@@ -44,9 +48,9 @@ def check_repo_updates(remote='origin', branch='master'):
         commits_to_pull = 0
 
     if commits_to_pull:
-        msg = 'Cвежая версия Ценностной Сетки доступна для скачивания.'
+        msg = f'{warning_sign} Cвежая версия Ценностной Сетки доступна для скачивания.'
     else:
-        msg = 'У вас установлена свежая версия Ценностной Сетки.'
+        msg = f'{success_sign} У вас установлена свежая версия Ценностной Сетки.'
 
     return msg
 
@@ -57,7 +61,7 @@ def get_repo_updates(remote='origin', branch='master'):
         ahead_commits_cmd = ['git', 'rev-list', '--count', f'{remote}/{branch}..{branch}']
         ahead_commits = subprocess.check_output(ahead_commits_cmd).strip().decode('utf-8')
     except subprocess.CalledProcessError:
-        msg = 'Ошибка: Проверьте, что репозиторий корректен и Git установлен.'
+        msg = f'{cancel_sign} Ошибка: Проверьте, что репозиторий корректен и Git установлен.'
 
     try:
         commits_to_push = int(ahead_commits)
@@ -65,19 +69,19 @@ def get_repo_updates(remote='origin', branch='master'):
         commits_to_push = 0
 
     if commits_to_push:
-        msg = 'Предупреждение: у вас есть незапушенные коммиты! Обновите репозиторий вручную.'
+        msg = f'{warning_sign} Предупреждение: у вас есть незапушенные коммиты! Обновите репозиторий вручную.'
     else:
         try:
             subprocess.run(['git', 'pull'], stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True, text=True)
-            msg = 'Теперь у вас установлена свежая версия Ценностной Сетки.'
+            msg = f'{success_sign} Теперь у вас установлена свежая версия Ценностной Сетки.'
         except subprocess.CalledProcessError:
             try:
                 subprocess.run(['git', 'stash'], stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True, text=True)
                 subprocess.run(['git', 'pull'], stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True, text=True)
                 # subprocess.run(['git', 'stash', 'pop'], stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True, text=True)
-                msg = 'Теперь у вас установлена свежая версия Ценностной Сетки. Внесённые ранее изменения можно вернуть с помощью команды "git shash pop".'
+                msg = f'{success_sign} Теперь у вас установлена свежая версия Ценностной Сетки. Внесённые ранее изменения можно вернуть с помощью команды "git shash pop".'
             except subprocess.CalledProcessError:
-                msg = 'Ошибка: Попробуйте скачать обновление репозитория вручную.'
+                msg = f'{cancel_sign} Ошибка: Попробуйте скачать обновление репозитория вручную.'
 
     return msg
 
@@ -218,9 +222,9 @@ def create_report(marked_lines, name):
 def erase_changes(remote='origin', branch='master'):
     try:
         subprocess.run(['git', 'reset', '--hard', f'{remote}/{branch}'], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        msg = 'Все изменения в репозитории сброшены.'
+        msg = f'{success_sign} Все изменения в репозитории сброшены.'
     except subprocess.CalledProcessError:
-        msg = 'Ошибка: Проверьте, что репозиторий корректен и Git установлен.'
+        msg = f'{cancel_sign} Ошибка: Проверьте, что репозиторий корректен и Git установлен.'
     return msg
 
 
@@ -247,7 +251,7 @@ def main():
     check_updates_msg = check_repo_updates()
     print(check_updates_msg)
     if not is_update and 'доступна' in check_updates_msg:
-        print('Запустите скрипт с флагом "-u" для обновления.')
+        print(f'{warning_sign} Запустите скрипт с флагом "-u" для обновления.')
 
     md_filepaths = find_md_files()
     report_lines = get_report_lines(md_filepaths, is_detailed)
@@ -256,18 +260,18 @@ def main():
         print('\n'.join(report_lines))
     elif report_lines:
         report_file_path = create_report(report_lines, report_name)
-        print('Отчёт успешно сформирован.')
+        print(f'{success_sign} Отчёт успешно сформирован.')
         print('Полный путь к отчёту:')
         print(f'"{report_file_path}"')
     else:
-        print('Все чек-боксы пусты. Формирование отчёта приостановлено.')
+        print(f'{warning_sign} Все чек-боксы пусты. Формирование отчёта приостановлено.')
 
     if is_erase:
         result_msg = erase_changes()
         print(result_msg)
     elif is_clear and report_lines:
         clear_check_boxes(md_filepaths)
-        print('Чек-боксы успешно сброшены.')
+        print(f'{success_sign} Чек-боксы успешно сброшены.')
 
     if is_update and 'доступна' in check_updates_msg:
         update_msg = get_repo_updates()

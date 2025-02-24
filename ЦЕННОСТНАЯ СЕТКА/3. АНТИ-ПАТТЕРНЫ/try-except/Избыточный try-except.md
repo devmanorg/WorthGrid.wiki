@@ -64,15 +64,12 @@ github.com/jmuriki/WorthGrid/wiki/Избыточный-try-except#try-except-в�
 ```python
 """Плохо"""
 
-def calculate(num1, num2):  
-	try:  
-		result = num1 + num2  
-		return result  
-	except TypeError:  
-		logging.warning('Ошибка: аргументы должны быть числами.')  
-  
-  
-print(calculate(1, '2'))
+def calculate(num1, num2):
+	try:
+		result = num1 + num2
+		return result
+	except TypeError:
+		logging.warning('Ошибка: аргументы должны быть числами.')
 
 
 """Хорошо"""

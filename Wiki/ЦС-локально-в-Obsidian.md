@@ -14,6 +14,6 @@ git clone https://github.com/jmuriki/WorthGrid.wiki.git
 
 После добавления, переходи в директорию ЦЕННОСТНАЯ СЕТКА / ИНСТРУКЦИИ.
 
-<img width="1920" alt="SETTINGS" src="https://github.com/user-attachments/assets/3c16d66e-bcc2-413c-a734-cc09c87d01a3" />
+<img width="640" alt="SETTINGS" src="https://github.com/user-attachments/assets/3c16d66e-bcc2-413c-a734-cc09c87d01a3" />
 
 ***

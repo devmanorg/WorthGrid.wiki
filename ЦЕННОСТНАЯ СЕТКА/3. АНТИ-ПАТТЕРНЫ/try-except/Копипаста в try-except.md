@@ -1,0 +1,44 @@
+***
+```url
+github.com/jmuriki/WorthGrid/wiki/Шаблон-Анти-паттерна#полное-название-анти-паттерна
+```
+# Использование нескольких `except` блоков для идентичной обработки разных исключений
+- [ ] Анти-паттерн: Использование нескольких `except` блоков для идентичной обработки разных исключений
+
+_Если ошибки похожи, то лучше обрабатывать их в одном блоке except.
+Такой подход позволяет уменьшить кол-во кода и улучшить читаемость._
+
+***
+```url
+github.com/jmuriki/WorthGrid/wiki/Шаблон-Анти-паттерна#пример-название-примера-
+```
+### Пример 
+- [ ] Пример:
+
+```python
+"""Плохо"""
+try:
+    function()
+except ValueError:
+    logging.error('Value error')
+except IndexError:
+    logging.error('Index error')
+
+
+"""Хорошо"""
+try:
+    function()
+except (ValueError, IndexError) as e:
+    logging.error(f'Error: {e}')
+```
+
+[[SOURCE CODE PY]]
+
+[[SOURCE CODE PY#Бегло проследить поток исполнения программы]]
+
+***
+```url
+github.com/jmuriki/WorthGrid/wiki/Шаблон-Анти-паттерна#контакты
+```
+# [[Контакты]]
+Если не удалось найти ничего подходящего или есть идея по улучшению, [пиши сюда](https://github.com/jmuriki/WorthGrid/wiki/Контакты).

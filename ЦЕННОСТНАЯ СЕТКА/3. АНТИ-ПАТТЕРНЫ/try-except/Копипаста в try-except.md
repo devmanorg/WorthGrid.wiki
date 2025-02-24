@@ -1,6 +1,6 @@
 ***
 ```url
-github.com/jmuriki/WorthGrid/wiki/Шаблон-Анти-паттерна#полное-название-анти-паттерна
+github.com/jmuriki/WorthGrid/wiki/Копипаста-в-try-except#использование-нескольких-except-блоков-для-идентичной-обработки-разных-исключений
 ```
 # Использование нескольких `except` блоков для идентичной обработки разных исключений
 - [ ] Анти-паттерн: Использование нескольких `except` блоков для идентичной обработки разных исключений
@@ -10,7 +10,7 @@ _Если ошибки похожи, то лучше обрабатывать и
 
 ***
 ```url
-github.com/jmuriki/WorthGrid/wiki/Шаблон-Анти-паттерна#пример-название-примера-
+github.com/jmuriki/WorthGrid/wiki/Копипаста-в-try-except#пример-
 ```
 ### Пример 
 - [ ] Пример:
@@ -38,7 +38,7 @@ except (ValueError, IndexError) as e:
 
 ***
 ```url
-github.com/jmuriki/WorthGrid/wiki/Шаблон-Анти-паттерна#контакты
+github.com/jmuriki/WorthGrid/wiki/Копипаста-в-try-except#контакты
 ```
 # [[Контакты]]
 Если не удалось найти ничего подходящего или есть идея по улучшению, [пиши сюда](https://github.com/jmuriki/WorthGrid/wiki/Контакты).

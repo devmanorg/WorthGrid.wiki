@@ -9,9 +9,9 @@ _Иногда требуется игнорировать исключение. 
 
 ***
 ```url
-github.com/jmuriki/WorthGrid/wiki/try-except-вместо-suppress#пример-try-except-pass-вместо-suppress
+github.com/jmuriki/WorthGrid/wiki/try-except-вместо-suppress#try-except-pass-вместо-suppress
 ```
-### Пример: try-except pass вместо suppress
+### try-except pass вместо suppress
 - [ ] Пример: try-except pass вместо suppress
 
 ```python
@@ -35,9 +35,9 @@ with suppress(UnimportantError):
 
 ***
 ```url
-github.com/jmuriki/WorthGrid/wiki/try-except-вместо-suppress#пример-try-except-continue-вместо-suppress
+github.com/jmuriki/WorthGrid/wiki/try-except-вместо-suppress#try-except-continue-вместо-suppress
 ```
-### Пример: try-except continue вместо suppress
+### try-except continue вместо suppress
 - [ ] Пример: try-except continue вместо suppress
 
 ```python

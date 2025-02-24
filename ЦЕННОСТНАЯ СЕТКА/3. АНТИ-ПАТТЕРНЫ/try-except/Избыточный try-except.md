@@ -11,8 +11,8 @@ _Использовать try-except и исключения следует в �
 ```url
 github.com/jmuriki/WorthGrid/wiki/Избыточный-try-except#try-except-вместо-метода-get
 ```
-### `try-except вместо метода .get()`
-- [ ] Пример: `try-except вместо метода .get()`
+### try-except вместо метода .get()
+- [ ] Пример: try-except вместо метода .get()
 
 ```python
 """Плохо"""
@@ -58,8 +58,8 @@ print(get_capitals('Китай'))
 ```url
 github.com/jmuriki/WorthGrid/wiki/Избыточный-try-except#try-except-вместо-метода-isinstance
 ```
-### `try-except вместо метода .isinstance()`
-- [ ] Пример: `try-except вместо метода .isinstance()`
+### try-except вместо метода .isinstance()
+- [ ] Пример: try-except вместо метода .isinstance()
 
 ```python
 """Плохо"""

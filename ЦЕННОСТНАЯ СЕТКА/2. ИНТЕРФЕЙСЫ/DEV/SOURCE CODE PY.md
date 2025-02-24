@@ -48,7 +48,7 @@ github.com/jmuriki/WorthGrid/wiki/SOURCE-CODE-PY#без-спотыкания-и-
 ```url
 github.com/jmuriki/WorthGrid/wiki/SOURCE-CODE-PY#анти-паттерны
 ```
-# [[Анти-паттерны]]
+# [[Анти‐паттерны]]
 
 ***
 - [ ] Анти-паттерн: [[Избыточный try-except]]

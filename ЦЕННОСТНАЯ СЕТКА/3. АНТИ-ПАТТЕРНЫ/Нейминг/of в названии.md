@@ -30,6 +30,28 @@ active_users_num = ...
 
 ***
 ```url
+github.com/jmuriki/WorthGrid/wiki/of-в-названии#of-в-названии-функции
+```
+### `of` в названии функции
+- [ ] Пример: `of` в названии функции
+
+```python
+"""Плохо"""
+def get_info_of_user(user_id):
+    ...
+
+
+"""Хорошо"""
+def get_user_info(user_id):
+    ...
+```
+
+[[SOURCE CODE PY]]
+
+[[SOURCE CODE PY#Бегло проследить поток исполнения программы]]
+
+***
+```url
 github.com/jmuriki/WorthGrid/wiki/of-в-названии#of-в-названии-класса
 ```
 ### `of` в названии класса

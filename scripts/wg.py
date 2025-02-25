@@ -112,6 +112,17 @@ def get_report_lines(md_filepaths, is_detailed):
         new_lines = []
         marked_lines = []
 
+        case_line = ''
+        case_line_index = None
+        function_line = ''
+        function_line_index = None
+        user_line = ''
+        user_line_index = None
+        interface_line = ''
+        interface_line_index = None
+        anti_pattern_line = ''
+        anti_pattern_line_index = None
+
         for index, line in enumerate(lines):
 
             if CASE_LABEL in line:
@@ -248,9 +259,9 @@ def main():
     is_preview = args.preview
     is_update = args.update
 
-    check_updates_msg = check_repo_updates()
-    print(check_updates_msg)
-    if not is_update and 'доступна' in check_updates_msg:
+    repo_update_msg = check_repo_updates()
+    print(repo_update_msg)
+    if not is_update and 'доступна' in repo_update_msg:
         print(f'{WARNING_SIGN} Запустите скрипт с флагом "-u" для обновления.')
 
     md_filepaths = find_md_files()
@@ -273,7 +284,7 @@ def main():
         clear_check_boxes(md_filepaths)
         print(f'{SUCCESS_SIGN} Чек-боксы успешно сброшены.')
 
-    if is_update and 'доступна' in check_updates_msg:
+    if is_update and 'доступна' in repo_update_msg:
         update_msg = get_repo_updates()
         print(update_msg)
 

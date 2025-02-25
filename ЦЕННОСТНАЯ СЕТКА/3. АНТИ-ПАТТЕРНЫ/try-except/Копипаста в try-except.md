@@ -10,10 +10,10 @@ _Если ошибки похожи, то лучше обрабатывать и
 
 ***
 ```url
-github.com/jmuriki/WorthGrid/wiki/Копипаста-в-try-except#пример-
+github.com/jmuriki/WorthGrid/wiki/Копипаста-в-try-except#копипаста-в-try-except
 ```
-### Пример 
-- [ ] Пример:
+### Копипаста в try-except
+- [ ] Пример: копипаста в try-except
 
 ```python
 """Плохо"""

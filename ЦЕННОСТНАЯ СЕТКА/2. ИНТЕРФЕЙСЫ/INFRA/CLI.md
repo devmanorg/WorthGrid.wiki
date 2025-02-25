@@ -259,7 +259,7 @@ github.com/jmuriki/WorthGrid/wiki/CLI#базовой-командой-без-ф�
 
 ***
 ```url
-github.com/jmuriki/WorthGrid/wiki/CLI#c-флагом--h-или---help
+github.com/jmuriki/WorthGrid/wiki/CLI#c-флагом-h-или-help
 ```
 ### C флагом -h или --help
 - [ ] Типичная История: пользователь интерфейса командной строки хочет получить справочную информацию при запуске программы командой с флагом -h или --help.

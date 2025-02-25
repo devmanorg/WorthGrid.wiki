@@ -63,7 +63,6 @@ github.com/jmuriki/WorthGrid/wiki/Избыточный-try-except#try-except-в�
 
 ```python
 """Плохо"""
-
 def calculate(num1, num2):
 	try:
 		result = num1 + num2
@@ -73,7 +72,6 @@ def calculate(num1, num2):
 
 
 """Хорошо"""
-
 def calculate(num1, num2):
     if isinstance(num1, (int, float)) and isinstance(num2, (int, float)):
         result = num1 + num2

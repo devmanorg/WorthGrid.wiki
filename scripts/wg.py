@@ -10,11 +10,11 @@ from datetime import datetime
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 WORTH_GRID_PATH = os.path.join(BASE_DIR, '..', 'ЦЕННОСТНАЯ СЕТКА')
 
-INTERFACE_LABEL = 'Вид Интерфейса'
-USER_LABEL = 'Тип Пользователя'
-FUNCTION_LABEL = 'Ключевая Функция'
-CASE_LABEL = 'Типичная История'
-ANTI_PATTERN_LABEL = 'Анти-паттерн'
+INTERFACE_LABEL = 'Вид Интерфейса:'
+USER_LABEL = 'Тип Пользователя:'
+FUNCTION_LABEL = 'Ключевая Функция:'
+CASE_LABEL = 'Типичная История:'
+ANTI_PATTERN_LABEL = 'Анти-паттерн:'
 LABELS = [INTERFACE_LABEL, USER_LABEL, FUNCTION_LABEL, CASE_LABEL, ANTI_PATTERN_LABEL]
 
 SUCCESS_SIGN = '\u2705'
@@ -27,6 +27,7 @@ def create_parser():
     parser.add_argument('-c', '--clear', action='store_true', help='Обнулить чек-боксы.')
     parser.add_argument('-d', '--detailed', action='store_true', help='Детализированный отчёт.')
     parser.add_argument('-e', '--erase', action='store_true', help='Стереть любые изменения, включая незапушенные коммиты.')
+    parser.add_argument('-l', '--links', action='store_true', help='Добавить ссылки в отчёт.')
     parser.add_argument('-n', '--name', type=str, default='ЦС_отчёт', help='Задать альтернативное название отчёта.')
     parser.add_argument('-p', '--preview', action='store_true', help='Вывести превью отчёта в консоль.')
     parser.add_argument('-u', '--update', action='store_true', help='Обновить репозиторий ЦС.')
@@ -102,7 +103,7 @@ def get_interface_name(md_path):
     return name
 
 
-def get_report_lines(md_filepaths, is_detailed):
+def get_report_lines(md_filepaths, is_detailed, with_links):
     report_lines = []
 
     for md_path in md_filepaths:
@@ -150,7 +151,7 @@ def get_report_lines(md_filepaths, is_detailed):
                 interface_line = line
                 interface_line_index = index
 
-            if line.startswith('- [x]'.strip()):
+            if line.strip().startswith('- [x]'):
 
                 if interface_line and '- [x]' not in interface_line:
                     checked_interface_line = interface_line.replace('- [ ]', '- [x]')
@@ -204,15 +205,17 @@ def refine_report_lines(report_lines):
     if report_lines:
         for index, line in enumerate(report_lines):
             if INTERFACE_LABEL in line:
-                report_lines[index] = f"{line}"  # .replace('- [x] ', '')
+                report_lines[index] = line
             elif USER_LABEL in line:
-                report_lines[index] = f"    {line}"  # .replace('- [x] ', '')
+                report_lines[index] = f'    {line}'
             elif FUNCTION_LABEL in line:
-                report_lines[index] = f"        {line}"  # .replace('- [x] ', '')
+                report_lines[index] = f'        {line}'
             elif CASE_LABEL in line:
-                report_lines[index] = f"            {line}"  # .replace('- [x] ', '')
+                report_lines[index] = f'            {line}'
+            elif ANTI_PATTERN_LABEL in line:
+                report_lines[index] = line
             elif '- [x]' in line:
-                report_lines[index] = f"                {line}"
+                report_lines[index] = f'                {line}'
     return report_lines
 
 
@@ -255,6 +258,7 @@ def main():
     is_clear = args.clear
     is_detailed = args.detailed
     is_erase = args.erase
+    with_links = args.links
     report_name = args.name
     is_preview = args.preview
     is_update = args.update
@@ -265,7 +269,7 @@ def main():
         print(f'{WARNING_SIGN} Запустите скрипт с флагом "-u" для обновления.')
 
     md_filepaths = find_md_files()
-    report_lines = get_report_lines(md_filepaths, is_detailed)
+    report_lines = get_report_lines(md_filepaths, is_detailed, with_links)
 
     if report_lines and is_preview:
         print('\n'.join(report_lines))

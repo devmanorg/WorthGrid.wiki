@@ -52,7 +52,7 @@ def check_repo_updates(remote='origin', branch='master'):
     if commits_to_pull:
         msg = f'{WARNING_SIGN} Cвежая версия Ценностной Сетки доступна для скачивания.'
     else:
-        msg = f'{SUCCESS_SIGN} У вас установлена свежая версия Ценностной Сетки.'
+        msg = f'{SUCCESS_SIGN} Установлена свежая версия Ценностной Сетки.'
 
     return msg
 
@@ -75,13 +75,13 @@ def get_repo_updates(remote='origin', branch='master'):
     else:
         try:
             subprocess.run(['git', 'pull'], stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True, text=True)
-            msg = f'{SUCCESS_SIGN} Теперь у вас установлена свежая версия Ценностной Сетки.'
+            msg = f'{SUCCESS_SIGN} Установлена свежая версия Ценностной Сетки.'
         except subprocess.CalledProcessError:
             try:
                 subprocess.run(['git', 'stash'], stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True, text=True)
                 subprocess.run(['git', 'pull'], stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True, text=True)
                 # subprocess.run(['git', 'stash', 'pop'], stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True, text=True)
-                msg = f'{SUCCESS_SIGN} Теперь у вас установлена свежая версия Ценностной Сетки. Внесённые ранее изменения можно вернуть с помощью команды "git shash pop".'
+                msg = f'{WARNING_SIGN} Установлена свежая версия Ценностной Сетки. Внесённые ранее изменения можно накатить с помощью команды "git shash pop".'
             except subprocess.CalledProcessError:
                 msg = f'{CANCEL_SIGN} Ошибка: Попробуйте скачать обновление репозитория вручную.'
 
@@ -121,8 +121,8 @@ def get_report_lines(md_filepaths, is_detailed, with_links):
         user_line_index = None
         interface_line = ''
         interface_line_index = None
-        anti_pattern_line = ''
-        anti_pattern_line_index = None
+        # anti_pattern_line = ''
+        # anti_pattern_line_index = None
 
         for index, line in enumerate(lines):
 
@@ -157,6 +157,7 @@ def get_report_lines(md_filepaths, is_detailed, with_links):
                     checked_interface_line = interface_line.replace('- [ ]', '- [x]')
                     marked_lines.append(f'\n{checked_interface_line.strip()}')
                     new_lines[interface_line_index] = checked_interface_line
+
                     interface_line = None
                     interface_line_index = None
 
@@ -164,6 +165,7 @@ def get_report_lines(md_filepaths, is_detailed, with_links):
                     checked_user_line = user_line.replace('- [ ]', '- [x]')
                     marked_lines.append(f'\n{checked_user_line.strip()}')
                     new_lines[user_line_index] = checked_user_line
+
                     user_line = ''
                     user_line_index = None
 
@@ -171,6 +173,7 @@ def get_report_lines(md_filepaths, is_detailed, with_links):
                     checked_function_line = function_line.replace('- [ ]', '- [x]')
                     marked_lines.append(f'\n{checked_function_line.strip()}')
                     new_lines[function_line_index] = checked_function_line
+
                     function_line = ''
                     function_line_index = None
 
@@ -178,6 +181,7 @@ def get_report_lines(md_filepaths, is_detailed, with_links):
                     checked_case_line = case_line.replace('- [ ]', '- [x]')
                     marked_lines.append(f'\n{checked_case_line.strip()}')
                     new_lines[case_line_index] = checked_case_line
+
                     case_line = ''
                     case_line_index = None
 

@@ -308,7 +308,7 @@ github.com/jmuriki/WorthGrid/wiki/CLI#когда-потоки-stdout-и-stderr-�
 
 ***
 ```url
-github.com/jmuriki/WorthGrid/wiki/CLI#анти-паттерны
+github.com/jmuriki/WorthGrid/wiki/CLI#анти‐паттерны
 ```
 # [[Анти‐паттерны]]
 

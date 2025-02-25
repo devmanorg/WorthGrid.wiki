@@ -96,7 +96,6 @@ def get_header_url(header_match, page_name):
     header_text = header_text.lower().replace(' ', '-')
     header_text = re.sub(r'\[\[([^|\]]+)\|[^\]]+\]\]', r'\1', header_text)
     header_text = re.sub(f'[{re.escape(SYMBOLS_TO_REMOVE_FROM_LINK)}]', '', header_text)
-    header_text = header_text.replace('---', '-').replace('--', '-')
     page_url = f'{WIKI_BASE_URL}{page_name}'
     header_url = f'```url\n{page_url}#{header_text}\n```\n'
     return header_url

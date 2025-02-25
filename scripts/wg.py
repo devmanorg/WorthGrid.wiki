@@ -38,7 +38,7 @@ def check_repo_updates(remote='origin', branch='master'):
     try:
         subprocess.run(['git', 'fetch', remote], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
-        # Подсчитываем количество коммитов, которые есть в удалённом репозитории, но отсутствуют локально
+        # Подсчитываем количество коммитов, которые есть в удалённом репозитории, но отсутствуют в локальном
         new_commits_cmd = ['git', 'rev-list', '--count', f'{branch}..{remote}/{branch}']
         new_commits = subprocess.check_output(new_commits_cmd).strip().decode('utf-8')
     except subprocess.CalledProcessError:
@@ -59,7 +59,7 @@ def check_repo_updates(remote='origin', branch='master'):
 
 def get_repo_updates(remote='origin', branch='master'):
     try:
-        # Подсчитываем количество коммитов, которые есть локально, но не запушены в удалённый репозиторий
+        # Подсчитываем количество коммитов, которые есть в локальном репозитории, но не запушены в удалённый
         ahead_commits_cmd = ['git', 'rev-list', '--count', f'{remote}/{branch}..{branch}']
         ahead_commits = subprocess.check_output(ahead_commits_cmd).strip().decode('utf-8')
     except subprocess.CalledProcessError:

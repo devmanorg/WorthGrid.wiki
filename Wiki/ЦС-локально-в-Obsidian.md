@@ -4,10 +4,10 @@
 
 Скачать актуальную версию Obsidian можно [здесь](https://obsidian.md/download).
 
-Далее, необходимо скачать репозиторий этой Wiki. Сделать это можно с помощью консольной команды:
+Далее, необходимо скачать репозиторий этой Ценностной Сетки WorthGrid. Сделать это можно с помощью консольной команды:
 
 ```sh
-git clone https://github.com/jmuriki/WorthGrid.wiki.git
+git clone git@github.com:jmuriki/WorthGrid.git
 ```
 
 Добавь репозиторий в качестве хранилища в Obsidian.

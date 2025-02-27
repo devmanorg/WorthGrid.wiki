@@ -7,7 +7,7 @@
 Далее, необходимо скачать репозиторий этой Ценностной Сетки WorthGrid. Сделать это можно с помощью консольной команды:
 
 ```sh
-git clone git@github.com:jmuriki/WorthGrid.git
+git clone https://github.com/jmuriki/WorthGrid.git
 ```
 
 Добавь репозиторий в качестве хранилища в Obsidian.
